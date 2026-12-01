@@ -13,7 +13,7 @@ DATA = f"{DROUGHT}/data"
 _spec = importlib.util.spec_from_file_location("figures_common", f"{REPO}/figures_ibis/scripts/common.py")
 sys.modules["figures_common"] = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sys.modules["figures_common"])
-from figures_common import (COLOR_MAP, GENOTYPING, IBD_LABEL, founder_ibd_per_bird, load_chromosomes, load_master, load_trimmed_segments,
+from figures_common import (COLOR_MAP, GENOTYPING, IBD_LABEL, add_panel_letters, founder_ibd_per_bird, load_chromosomes, load_master, load_trimmed_segments,
                             set_plot_theme, style_legend)
 
 

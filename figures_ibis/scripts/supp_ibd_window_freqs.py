@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
 import seaborn as sns
-from common import FOCAL_SPECIES, GENOTYPING, ibd_window_frequencies, load_chromosomes, load_master, save_figure, set_plot_theme, species_label, style_legend
+from common import FOCAL_SPECIES, GENOTYPING, add_panel_letters, ibd_window_frequencies, load_chromosomes, load_master, save_figure, set_plot_theme, species_label, style_legend
 from ibis_common import ibd_label
 
 set_plot_theme()
@@ -48,4 +48,5 @@ for ax, spp in zip(axes, FOCAL_SPECIES):
 axes[0].set_ylabel(ibd_label("Proportion of Individuals in IBD"))
 style_legend(axes[0], handles=[Line2D([0], [0], color=colors[locus], lw=0.75, label=locus) for locus in loci_wins], loc="upper left")
 plt.tight_layout()
+add_panel_letters(fig, axes, pad=6, anchor="label")  # letters level with the species titles
 save_figure("supplement/IBDrw_allele_freqs_over_time.png", fig)

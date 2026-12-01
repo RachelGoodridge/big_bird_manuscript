@@ -18,8 +18,7 @@ python scripts/supp_frac_founder_genome.py
 python scripts/supp_founder_chrZ.py  # chrZ vs autosomal IBD with the founder for every bird with IBD
 python scripts/supp_kinship_top_scandens.py
 python scripts/supp_ibd_length_over_time.py
-python scripts/supp_allometry.py
-python scripts/supp_allometry_ground.py
+python scripts/supp_allometry.py  # beak size vs. body size: fit to the ground finches (A) and without G. magnirostris / G. fuliginosa / hybrids (B)
 python scripts/supp_morphospace.py  # body size, beak size and beak pointedness against each other
 python scripts/supp_controls.py  # needs tune_trim_ibis/05_control_birds.sh
 python scripts/supp_ibd_window_freqs.py

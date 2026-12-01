@@ -5,6 +5,7 @@ import seaborn as sns
 from scipy.stats import chi2
 from common import FOCAL_SPECIES, RESULTS, TRAITS, load_birds, save_figure, set_plot_theme, species_label
 from ibis_common import ibd_label
+from figures_common import add_panel_letters  # loaded by path by common.py
 
 set_plot_theme()
 df = pd.read_csv(RESULTS, dtype={"chrom": str})
@@ -14,7 +15,12 @@ panels = [(spp, trait) for spp in FOCAL_SPECIES for trait in TRAITS]
 
 def panel_grid():
     fig, axes = plt.subplots(len(FOCAL_SPECIES), len(TRAITS), figsize=(20, 10))
-    return fig, axes.flat
+    return fig, list(axes.flat)
+
+
+def letter_panels(fig, axes, n_cols, fontsize):
+    """A, B, ... across each row, then down (as in the Manhattan plots), with the letters of each column lined up; call after tight_layout."""
+    add_panel_letters(fig, axes, fontsize=fontsize, anchor="label", align=[list(range(col, len(axes), n_cols)) for col in range(n_cols)])
 
 
 # QQ plots of the observed vs expected (uniform) p-values, with the genomic inflation factor (lambda)
@@ -30,7 +36,8 @@ for ax, (spp, trait) in zip(axes, panels):
     ax.set_ylabel("Observed $-log_{10}$p")
     ax.set_title(species_label(spp) + f": {trait}, λ = {inflation:.3f}", fontsize=13)  # small enough that neighboring titles stay apart
     sns.despine(top=True, right=True, ax=ax)
-plt.tight_layout()
+plt.tight_layout(h_pad=3)
+letter_panels(fig, axes, len(TRAITS), fontsize=26)
 save_figure("qq_plots.png", fig)
 
 # number of birds in the test group vs the p-value (does power, rather than biology, drive the signal?)
@@ -45,7 +52,8 @@ for ax, (spp, trait) in zip(axes, panels):
     ax.set_ylabel("$-log_{10}$p-value")
     ax.set_title(species_label(spp) + f": {trait}")
     sns.despine(top=True, right=True, ax=ax)
-plt.tight_layout()
+plt.tight_layout(h_pad=3)
+letter_panels(fig, axes, len(TRAITS), fontsize=26)
 save_figure("n_test_vs_pvalue.png", fig)
 
 # sign check of the PCs fit within each species: each should increase with the measurement it summarizes
@@ -62,5 +70,6 @@ for row, spp in enumerate(FOCAL_SPECIES):
         ax.set_ylabel(pc)
         ax.set_title(species_label(spp) + f": r = {np.corrcoef(x, birds[pc])[0, 1]:.3f}")
         sns.despine(top=True, right=True, ax=ax)
-plt.tight_layout()
+plt.tight_layout(h_pad=3)
+letter_panels(fig, list(axes.flat), len(checks), fontsize=24)
 save_figure("pc_sign_check.png", fig)

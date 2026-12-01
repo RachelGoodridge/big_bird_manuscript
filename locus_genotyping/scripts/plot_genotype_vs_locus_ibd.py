@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-from common import (COLOR_MAP, FOCAL_SPECIES, FOUNDER, GENOTYPES, LOCUS_IBD_COVERAGE, founder_ibd_per_bird, load_genotypes, load_loci, load_master,
+from common import (COLOR_MAP, FOCAL_SPECIES, FOUNDER, GENOTYPES, LOCUS_IBD_COVERAGE, add_panel_letters, founder_ibd_per_bird, load_genotypes, load_loci, load_master,
                     locus_ibd_fraction, save_figure, set_plot_theme, style_legend)
 
 from ibis_common import ibd_label
@@ -32,6 +32,7 @@ for ax, locus in zip(axes.flat, load_loci()["name"]):
 # one legend for all panels above them
 handles, labels = axes.flat[0].get_legend_handles_labels()
 axes.flat[0].get_legend().remove()
-style_legend(fig, handles=handles, labels=labels, loc="lower center", bbox_to_anchor=(0.5, 0.98), ncol=2, frameon=False, markerscale=1.5)
-plt.tight_layout()
+style_legend(fig, handles=handles, labels=labels, loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=False, markerscale=1.5)
+plt.tight_layout(h_pad=3)  # room between the rows for the bottom row's panel letters
+add_panel_letters(fig, list(axes.flat), anchor="label", align=[[0, 3], [1, 4], [2, 5]])
 save_figure("gts_vs_fracIBD_spp.png", fig)

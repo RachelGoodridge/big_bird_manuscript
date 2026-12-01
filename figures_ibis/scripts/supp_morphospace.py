@@ -1,5 +1,5 @@
 import matplotlib.pyplot as plt
-from common import load_allometry_birds, plot_trait_scatter, save_figure, set_plot_theme, style_legend
+from common import add_panel_letters, load_allometry_birds, plot_trait_scatter, save_figure, set_plot_theme, style_legend
 
 set_plot_theme()
 
@@ -32,4 +32,5 @@ for ax, (x, y) in zip(axes, PAIRS):
     handles = plot_trait_scatter(ax, birds, x, y)
 style_legend(axes[-1], handles=handles, bbox_to_anchor=(1, 1), loc="upper left")
 plt.tight_layout()
+add_panel_letters(fig, axes, anchor="label")
 save_figure("supplement/morphospace.png", fig)

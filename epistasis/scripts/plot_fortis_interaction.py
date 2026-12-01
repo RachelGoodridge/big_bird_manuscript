@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import statsmodels.formula.api as smf
 from statsmodels.stats.anova import anova_lm
-from common import TRAITS, cell_summary, group_title, load_birds, plot_mean_heatmap, save_figure, set_plot_theme
+from common import TRAITS, add_panel_letters, cell_summary, draw_mean_heatmap, group_title, heatmap_size, load_birds, save_figure, set_plot_theme
 
 set_plot_theme()
 group, locus1, locus2, trait = "fortis", "G29", "G27", "PC(Beak Size)"
@@ -19,14 +19,16 @@ interaction = anova_lm(model, typ=2).loc[f"C({locus1}):C({locus2})"]
 print(f"{len(birds)} {group}: interaction F({int(interaction['df'])}, {int(model.df_resid)}) = {interaction['F']:.2f}, p = {interaction['PR(>F)']:.3g}")
 title = f"{group_title(group)}  |  {locus1} × {locus2}" + f"\ninteraction p = {interaction['PR(>F)']:.3g}"
 
-plot_mean_heatmap(means, ns, locus1, locus2, trait, title, f"{group}_{locus1}_x_{locus2}_{TRAITS[trait]}_mean.png")
+# one figure: mean heatmap (A) and interaction plot (B)
+heatmap_width, _ = heatmap_size(means)
+fig, (ax_heat, ax) = plt.subplots(1, 2, figsize=(heatmap_width + 6.5, 5), gridspec_kw={"width_ratios": [heatmap_width, 6.5]})
+draw_mean_heatmap(ax_heat, means, ns, locus1, locus2, trait, title)
 
 # deviation of each cell mean from a purely additive model (row mean + column mean - grand mean); positive = larger than additive
 residuals = means - (means.mean(axis=1).to_numpy()[:, None] + means.mean(axis=0).to_numpy()[None, :] - np.nanmean(means.to_numpy()))
 
 # interaction plot: mean (± SE) beak size across G29 genotypes, one line per G27 genotype, labeled with the residual from additivity
 ses = stds / np.sqrt(ns)
-fig, ax = plt.subplots(figsize=(6.5, 5))
 palette = sns.color_palette("colorblind", n_colors=len(means.columns))
 x = np.arange(len(means.index))
 for color, g2 in zip(palette, means.columns):
@@ -56,5 +58,6 @@ ax.set_ylabel(trait)
 ax.set_title(title)
 ax.legend(title=locus2, loc="upper left", bbox_to_anchor=(1.02, 1), frameon=False)
 sns.despine(top=True, right=True, ax=ax)
-plt.tight_layout()
-save_figure(f"{group}_{locus1}_x_{locus2}_{TRAITS[trait]}_interaction.png", fig)
+plt.tight_layout(w_pad=4)
+add_panel_letters(fig, [ax_heat, ax], anchor="label")
+save_figure(f"{group}_{locus1}_x_{locus2}_{TRAITS[trait]}_mean_and_interaction.png", fig)

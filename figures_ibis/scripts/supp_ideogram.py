@@ -5,11 +5,11 @@ from matplotlib.patches import Rectangle
 from matplotlib.colors import Normalize
 from matplotlib.path import Path
 from matplotlib.gridspec import GridSpec
-from common import (FOCAL_SPECIES, add_freq_colorbar, chromosome_lengths, ibd_frequency_profiles,
+from common import (FOCAL_SPECIES, add_freq_colorbar, add_panel_letters, chromosome_lengths, ibd_frequency_profiles,
                     load_bim, load_chromosomes, load_master, save_figure, set_genome_plot_theme)
 
 set_genome_plot_theme()
-YEARS = [2002, 2022]  # one figure per year, on the same color scale as the Manhattan track figure
+YEARS = [2002, 2022]  # one panel per year, on the same color scale as the Manhattan track figure
 BIN_SIZE = 0.1
 
 
@@ -109,7 +109,12 @@ def draw_chromosome(ax, chrom_len_mb, max_len_mb, bin_centers, freq, x_center, h
 
 
 ########################### FIGURE LAYOUT ###########################
-def plot_ideogram(year_choice, profiles):
+PANEL_SIZE = (30, 13)  # inches, of each year's ideogram
+PANEL_OVERLAP = 1.8   # inches the panels' boxes overlap (only the empty space below a panel's chromosome labels and above the next one's titles)
+
+
+def plot_ideogram(fig, year_choice, profiles, panel_bottom):
+    """One year's ideogram in a PANEL_SIZE box of fig whose bottom edge is panel_bottom inches above the figure's. Returns each species' top axes."""
     SPECIES_CONFIG = {
         "fortis":   {"cmap": "Blues",  "title": r"$\it{G.\,fortis}$ " + f"({year_choice})"},
         "scandens": {"cmap": "Greens", "title": r"$\it{G.\,scandens}$ " + f"({year_choice})"},
@@ -124,7 +129,8 @@ def plot_ideogram(year_choice, profiles):
     top_max_mb    = max(chrom_lengths[c] for c in top_chroms)
     bottom_max_mb = max(chrom_lengths[c] for c in bottom_chroms)
 
-    fig = plt.figure(figsize=(30, 13))
+    def to_fig(frac):  # a fraction of the panel's height to a fraction of the figure's
+        return (panel_bottom + frac * PANEL_SIZE[1]) / fig.get_figheight()
 
     # GridSpec: 2 species columns, 2 chromosome rows.
     # Colorbars placed manually after draw via bbox so they never overlap.
@@ -136,8 +142,8 @@ def plot_ideogram(year_choice, profiles):
         width_ratios=[1, 1],
         hspace=0.00,    # minimal vertical gap between rows
         wspace=0.15,    # gap between the species columns (each colorbar is inside its own column)
-        top=0.91,
-        bottom=0.04,
+        top=to_fig(0.91),
+        bottom=to_fig(0.04),
         left=0.05,
         right=0.95,
     )
@@ -198,8 +204,13 @@ def plot_ideogram(year_choice, profiles):
         (x0, y0), (_, y1) = to_fig.transform([(len(top_chroms) * X_SPACING, 0), (0, ax.get_ylim()[1])])
         add_freq_colorbar(fig, [x0, y0, 0.010, y1 - y0], cfg["cmap"], vmax)
 
-    save_figure(f"supplement/IBD_ideogram_{year_choice}.png")
+    return [axes_grid[(0, species)] for species in FOCAL_SPECIES]
 
 
-for year in YEARS:
-    plot_ideogram(year, profiles_by_year[year])
+# the years stacked (2002 on top, 2022 below), each at the size it had as its own figure; one panel per species and year
+# (A: fortis 2002, B: scandens 2002, C: fortis 2022, D: scandens 2022)
+fig = plt.figure(figsize=(PANEL_SIZE[0], len(YEARS) * PANEL_SIZE[1] - (len(YEARS) - 1) * PANEL_OVERLAP))
+top_axes = [ax for k, year in enumerate(YEARS)
+            for ax in plot_ideogram(fig, year, profiles_by_year[year], (len(YEARS) - 1 - k) * (PANEL_SIZE[1] - PANEL_OVERLAP))]
+add_panel_letters(fig, top_axes, fontsize=32, pad=6, align=[[0, 2], [1, 3]], anchor="label")  # letters level with the species titles
+save_figure("supplement/IBD_ideogram.png", fig)

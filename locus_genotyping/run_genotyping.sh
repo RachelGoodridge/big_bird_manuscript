@@ -17,7 +17,7 @@ for REGIONS in work/regions_*.txt; do
   $PLINK2 --vcf work/$LOCUS.vcf.gz --allow-extra-chr --set-missing-var-ids @:# --pca 10 --out work/pca_$LOCUS
 done
 
-# genotype calls (output/genotypes_G*.csv) and PCA plots
+# genotype calls (output/genotypes_G*.csv) and the PCA of every locus (figures/pca_loci.png)
 python scripts/call_genotypes.py
 
 # figures

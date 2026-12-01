@@ -35,7 +35,7 @@ sys.modules["association_common"] = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sys.modules["association_common"])
 from association_common import CHR6_REGION, REGION_COVERAGE
 from ibis_common import ibd_label
-from figures_common import load_chromosomes, load_founder_coef, load_master, load_trimmed_segments, set_plot_theme, species_label, window_coverage
+from figures_common import add_panel_letters, load_chromosomes, load_founder_coef, load_master, load_trimmed_segments, set_plot_theme, species_label, window_coverage
 
 CORE_BIRDS = 100  # reference birds of each species for the regional check (below)
 

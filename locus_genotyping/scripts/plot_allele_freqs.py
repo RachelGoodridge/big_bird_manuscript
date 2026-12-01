@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
-from common import (COLOR_MAP, FOCAL_SPECIES, FOUNDER, LOCUS_IBD_COVERAGE, expand_years_alive, founder_ibd_per_bird, load_genotypes,
+from common import (COLOR_MAP, FOCAL_SPECIES, FOUNDER, LOCUS_IBD_COVERAGE, add_panel_letters, expand_years_alive, founder_ibd_per_bird, load_genotypes,
                     load_loci, load_master, locus_ibd_fraction, save_figure, set_plot_theme, species_label, style_legend)
 
 from ibis_common import ibd_label
@@ -54,5 +54,6 @@ for ax, locus in zip(axes.flat, load_loci()["name"]):
 handles = [Line2D([0], [0], color=COLOR_MAP[spp], linewidth=1.5, label=spp) for spp in FOCAL_SPECIES]
 handles += [Patch(facecolor=COLOR_MAP[spp], alpha=0.5, label=ibd_label(f"{species_label(spp)} inherited from the founder (IBD)")) for spp in FOCAL_SPECIES]
 style_legend(fig, handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False)
-plt.tight_layout()
+plt.tight_layout(h_pad=3)  # room between the rows for the bottom row's panel letters
+add_panel_letters(fig, list(axes.flat), anchor="label", align=[[0, 3], [1, 4], [2, 5]])
 save_figure("alleles_all_loci.png", fig)

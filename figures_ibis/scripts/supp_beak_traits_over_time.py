@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 import seaborn as sns
-from common import (COLOR_MAP, FOCAL_SPECIES, format_year_axis, load_master, load_measured_fortis_scandens, plot_trait_means, save_figure,
+from common import (COLOR_MAP, add_panel_letters, FOCAL_SPECIES, format_year_axis, load_master, load_measured_fortis_scandens, plot_trait_means, save_figure,
                     set_plot_theme, style_legend, yearly_trait_summary)
 
 set_plot_theme()
@@ -37,5 +37,6 @@ for ax in axes.flat:
     sns.despine(top=True, right=True, left=False, bottom=False, ax=ax)
 style_legend(axes[0, 0], loc="upper right")
 
-plt.tight_layout()
+plt.tight_layout(h_pad=2.5)  # room between the rows for the bottom row's letters
+add_panel_letters(fig, list(axes.flat), pad=6, anchor="label")  # A-E means (letters level with the titles), F-J coefficients of variation
 save_figure("supplement/beak_traits_over_time.png", fig)

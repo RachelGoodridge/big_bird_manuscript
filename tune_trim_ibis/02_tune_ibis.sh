@@ -30,5 +30,5 @@ for LENGTH in 0.25 0.5 1 2 4; do
   done
 done
 
-# then compare parameters
+# then compare parameters (tuning_plots/parameter_tuning.png: the whole grid; parameter_tuning_subset.png: for -mL 0.5 only)
 python scripts/parameter_optim.py

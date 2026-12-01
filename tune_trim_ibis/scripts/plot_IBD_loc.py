@@ -1,7 +1,17 @@
+import importlib.util
+import os
+import sys
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from common import assign_y_levels, ibd_label, load_chr_map, read_bim, set_plot_theme
+
+# the panel letters of the manuscript figures (figures_ibis; loaded by path since both files are named common.py)
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_spec = importlib.util.spec_from_file_location("figures_common", f"{REPO}/figures_ibis/scripts/common.py")
+sys.modules["figures_common"] = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(sys.modules["figures_common"])
+from figures_common import add_panel_letters  # noqa: E402
 
 set_plot_theme()
 chr_dict = load_chr_map()
@@ -68,5 +78,6 @@ sns.despine(top=True, right=True, left=True, bottom=True, ax=axes[1])
 
 # Adjust layout and save as a single figure
 plt.tight_layout()
+add_panel_letters(fig, axes, anchor="label")
 plt.savefig("trimming_plots/SNPs_per_Mb.png", dpi=450, bbox_inches="tight", pad_inches=0.05)
 plt.close()

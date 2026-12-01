@@ -124,6 +124,16 @@ ax.set_title(f"IBD with Daphne birds along the genome (all years): the founder a
 fig.canvas.draw()
 box = ax.get_position()
 add_freq_colorbar(fig, [box.x1 + 0.01, box.y0 + box.height * 0.1, 0.01, box.height * 0.8], "Reds", vmax, label="IBD frequency")
+
+# panel letters (as add_panel_letters in figures_ibis, but one per species block of this single plot): A on the fortis block, B on the
+# scandens block, just above each block's top, starting at the left edge of the species labels
+fig.canvas.draw()
+to_figure = fig.transFigure.inverted()
+left = ax.get_tightbbox(fig.canvas.get_renderer()).transformed(to_figure).x0
+for letter, spp in zip("AB", FOCAL_SPECIES):
+    block_top = max(row_y[(spp, f)] for f in focal_birds) + TRACK
+    top = to_figure.transform(ax.transData.transform((0, block_top)))[1] + 6 / 72 / fig.get_figheight()
+    fig.text(left, top, letter, ha="left", va="bottom", fontsize=30, fontweight="bold", color="black")
 os.makedirs(f"{OUT_DIR}/plots", exist_ok=True)
 fig.savefig(f"{OUT_DIR}/plots/IBD_tracks_espanola.png", dpi=300, bbox_inches="tight", pad_inches=0.05)
 plt.close(fig)

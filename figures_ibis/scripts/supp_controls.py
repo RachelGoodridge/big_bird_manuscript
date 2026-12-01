@@ -1,5 +1,5 @@
 import matplotlib.pyplot as plt
-from common import control_yearly_summary, load_master, plot_controls, save_figure, set_plot_theme
+from common import add_panel_letters, control_yearly_summary, load_master, plot_controls, save_figure, set_plot_theme
 
 set_plot_theme()
 
@@ -14,5 +14,6 @@ plot_controls(ax_b, summary, "mean_ibd", "Mean Proportion of SNPs in IBD")
 
 # one legend for both panels above them (columns: founder, mean of controls, each control)
 fig.legend(handles=handles, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.94), frameon=False)
-plt.tight_layout(rect=(0, 0, 1, 0.86))
+plt.tight_layout(rect=(0, 0, 1, 0.80))  # room for the panel letters between the legend and the panels
+add_panel_letters(fig, [ax_a, ax_b], pad=4, anchor="label")
 save_figure("supplement/year_vs_IBD_control.png")

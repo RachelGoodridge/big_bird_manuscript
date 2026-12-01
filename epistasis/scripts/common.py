@@ -17,6 +17,7 @@ sys.modules["genotyping_common"] = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sys.modules["genotyping_common"])
 from genotyping_common import (GENOTYPES, LOCUS_IBD_COVERAGE, add_beak_body_ratio, add_bill_pcs, add_body_pc, load_genotypes, load_loci, load_master, locus_ibd_fraction,
                                set_plot_theme)
+from figures_common import add_panel_letters  # loaded by path by locus_genotyping's common.py above
 
 # traits compared between genotype combinations, with short names for file names
 TRAITS = {"PC(Body Size)": "body_size", "PC(Beak Size)": "beak_size", "Beak:Body Ratio": "beak_body_ratio"}
@@ -66,9 +67,39 @@ def group_title(group):
     return rf"$\it{{G.\,{group}}}$" if group in SPECIES_NAMES else group
 
 
-def plot_mean_heatmap(means, ns, locus1, locus2, trait, title, path):
-    """Mean trait value (and number of birds) of each genotype combination, with the homozygous small genotypes at the bottom left."""
-    fig, ax = plt.subplots(figsize=(max(4, len(means.columns) * 1.5 + 1.5), max(3.5, len(means.index) * 1.0 + 1.5)))
+def heatmap_size(means):
+    """Size (inches) of one mean heatmap, from its number of genotype combinations."""
+    return max(4, len(means.columns) * 1.5 + 1.5), max(3.5, len(means.index) * 1.0 + 1.5)
+
+
+def plot_mean_heatmap_row(panels, locus1, locus2, title, path):
+    """Mean heatmaps (draw_mean_heatmap) of several traits (panels: (trait, means, ns) for each) in one row, lettered A, B, ...; the figure
+    is widened until each heatmap is as wide as in a figure of its own (heatmap_size)."""
+    def draw(width, n_panels=len(panels)):
+        fig, axes = plt.subplots(1, n_panels, figsize=(width, height), squeeze=False)
+        axes = axes[0]
+        for ax, (trait, means, ns) in zip(axes, panels):
+            draw_mean_heatmap(ax, means, ns, locus1, locus2, trait, title)
+        fig.tight_layout(w_pad=4)
+        return fig, axes, axes[0].get_position().width * width
+
+    single_width, height = heatmap_size(panels[0][1])
+    fig, _, target = draw(single_width, n_panels=1)  # heatmap width (inches) in a figure of its own
+    plt.close(fig)
+    width = single_width * len(panels)
+    for attempt in range(5):
+        fig, axes, heatmap_width = draw(width)
+        if abs(heatmap_width - target) < 0.01 or attempt == 4:
+            break
+        plt.close(fig)
+        width += (target - heatmap_width) * len(panels) * 1.2  # each heatmap shares its extra width with its colorbar
+    add_panel_letters(fig, axes, anchor="label")
+    save_figure(path, fig)
+
+
+def draw_mean_heatmap(ax, means, ns, locus1, locus2, trait, title):
+    """Mean trait value (and number of birds) of each genotype combination, with the homozygous small genotypes at the bottom left, drawn
+    on ax (with its colorbar)."""
     annot = means.map(lambda v: "—" if pd.isna(v) else f"{v:.2f}") + ns.map(lambda n: "" if pd.isna(n) else f"\n(n={int(n)})")
     values = means.astype(float).to_numpy()
     norm = mcolors.TwoSlopeNorm(vmin=np.nanmin(values), vcenter=np.nanmean(values), vmax=np.nanmax(values))
@@ -82,8 +113,6 @@ def plot_mean_heatmap(means, ns, locus1, locus2, trait, title, path):
     ax.set_xlabel(locus2)
     ax.set_ylabel(locus1)
     ax.set_title(title, pad=10)
-    plt.tight_layout()
-    save_figure(path, fig)
 
 
 def save_figure(path, fig=None):

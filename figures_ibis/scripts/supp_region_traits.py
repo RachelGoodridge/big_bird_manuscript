@@ -2,7 +2,7 @@ import importlib.util
 import sys
 import pandas as pd
 import matplotlib.pyplot as plt
-from common import ASSOCIATION, load_chromosomes, save_figure, set_plot_theme, species_label
+from common import ASSOCIATION, add_panel_letters, load_chromosomes, save_figure, set_plot_theme, species_label
 from ibis_common import IBD_F
 
 # the IBD-phenotype association helpers (loaded by path since it is also named common.py)
@@ -31,4 +31,5 @@ for chrom_name, start, end in [CHR6_REGION]:
         plot_region_box(ax, birds, trait, stats.loc[trait, "beta"], stats.loc[trait, "p_value"], spp)
     fig.suptitle(f"{IBD_F} on chr. {chrom_name} ({start / 1e6:g}-{end / 1e6:g} Mb) in " + species_label(spp))
     plt.tight_layout(h_pad=3, w_pad=3)  # extra room between panels
+    add_panel_letters(fig, list(axes.flat), pad=6, align=[[0, 2], [1, 3]], anchor="label")  # letters level with the LMM stats titles
     save_figure(f"supplement/chr{chrom_name}_IBD_vs_traits.png")

@@ -56,5 +56,6 @@ plots <- lapply(seq_along(species_order), function(i) {plot_species(species_name
 
 # Save to PNG
 png(file = paste0("ancestry_time_k", k, ".png"), width = 9000, height = 4000, res = 600)
-print(wrap_plots(plots, nrow = 1, guides = "collect") & theme(legend.position = "right"))
+print(wrap_plots(plots, nrow = 1, guides = "collect") + plot_annotation(tag_levels = "A") &  # panel letters A, B
+  theme(legend.position = "right", plot.tag = element_text(face = "bold", size = 24)))
 dev.off()

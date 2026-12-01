@@ -27,7 +27,7 @@ REPO = os.path.dirname(HERE)
 _spec = importlib.util.spec_from_file_location("figures_common", f"{REPO}/figures_ibis/scripts/common.py")
 sys.modules["figures_common"] = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sys.modules["figures_common"])
-from figures_common import COLOR_MAP, add_bill_pcs, load_master, set_plot_theme, species_label
+from figures_common import COLOR_MAP, add_bill_pcs, add_panel_letters, load_master, set_plot_theme, species_label
 
 set_plot_theme()
 color_map_hex = {spp: COLOR_MAP[spp] for spp in ["fortis", "scandens", "fuliginosa", "hybrid"]}
@@ -56,47 +56,32 @@ exp_var1, exp_var2 = PCA(n_components=2).fit(StandardScaler().fit_transform(mast
 master["pointy"] = master["bill.length"] / master["bill.depth"]
 master["sum"] = master["bill.length"] + master["bill.depth"] + master["bill.width"]
 
-# plot the PCA results
-plt.figure(figsize=(6.4, 4.8))
-sns.scatterplot(data=master, x="PC(Beak Size)", y="PC(Beak Pointedness)", hue="Species", palette=color_map_hex, s=40, alpha=0.7)
-plt.xlabel(f"PC1, Beak Size ({round(exp_var1*100, 2)}%)")
-plt.ylabel(f"PC2, Beak Pointedness ({round(exp_var2*100, 2)}%)")
-leg = plt.legend(title=None)
-for text in leg.get_texts():
-    if text.get_text() in SPECIES_NAMES:
-        text.set_text(species_label(text.get_text()))
-sns.despine(top=True, right=True, left=True, bottom=True)
-plt.tight_layout()
-plt.savefig(f"{HERE}/beak_traits_pca.png", dpi=450, bbox_inches="tight", pad_inches=0.05)
-plt.close()
+def species_scatter(ax, x, y, xlabel, ylabel, legend=True):
+    """Every bird's beak values, colored by species (with a species legend if legend)."""
+    sns.scatterplot(data=master, x=x, y=y, hue="Species", palette=color_map_hex, s=40, alpha=0.7, legend=legend, ax=ax)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    if legend:
+        leg = ax.legend(title=None)
+        for text in leg.get_texts():
+            if text.get_text() in SPECIES_NAMES:
+                text.set_text(species_label(text.get_text()))
+    sns.despine(ax=ax, top=True, right=True, left=True, bottom=True)
 
-# plot PC1 vs. sum of beak traits
-plt.figure(figsize=(6.4, 4.8))
-sns.scatterplot(data=master, x="PC(Beak Size)", y="sum", hue="Species", palette=color_map_hex, s=40, alpha=0.7)
-plt.xlabel("PC1, Beak Size")
-plt.ylabel("Sum of Beak Traits")
-leg = plt.legend(title=None)
-for text in leg.get_texts():
-    if text.get_text() in SPECIES_NAMES:
-        text.set_text(species_label(text.get_text()))
-sns.despine(top=True, right=True, left=True, bottom=True)
-plt.tight_layout()
-plt.savefig(f"{HERE}/pc1_vs_sum.png", dpi=450, bbox_inches="tight", pad_inches=0.05)
-plt.close()
 
-# plot PC2 vs. pointedness
-plt.figure(figsize=(6.4, 4.8))
-sns.scatterplot(data=master, x="PC(Beak Pointedness)", y="pointy", hue="Species", palette=color_map_hex, s=40, alpha=0.7)
-plt.xlabel("PC2, Beak Pointedness")
-plt.ylabel("Beak Pointedness")
-leg = plt.legend(title=None)
-for text in leg.get_texts():
-    if text.get_text() in SPECIES_NAMES:
-        text.set_text(species_label(text.get_text()))
-sns.despine(top=True, right=True, left=True, bottom=True)
-plt.tight_layout()
-plt.savefig(f"{HERE}/pc2_vs_pointy.png", dpi=450, bbox_inches="tight", pad_inches=0.05)
-plt.close()
+# PC1 vs. sum of beak traits (A) and PC2 vs. pointedness (B), with one species legend (in A)
+fig, (ax_sum, ax_pointy) = plt.subplots(1, 2, figsize=(12.8, 4.8))
+species_scatter(ax_sum, "PC(Beak Size)", "sum", "PC1, Beak Size", "Sum of Beak Traits")
+species_scatter(ax_pointy, "PC(Beak Pointedness)", "pointy", "PC2, Beak Pointedness", "Beak Pointedness", legend=False)
+fig.tight_layout()
+add_panel_letters(fig, [ax_sum, ax_pointy], anchor="label")
+fig.savefig(f"{HERE}/beak_pcs_vs_traits.png", dpi=450, bbox_inches="tight", pad_inches=0.05)
+plt.close(fig)
+
+# beak PCA of every bird (A); B, the PCA with the 2022 predictions, is drawn after the random forest below
+fig_pca, (ax_pca, ax_rfc) = plt.subplots(1, 2, figsize=(12.8, 4.8))
+species_scatter(ax_pca, "PC(Beak Size)", "PC(Beak Pointedness)", f"PC1, Beak Size ({round(exp_var1*100, 2)}%)",
+                f"PC2, Beak Pointedness ({round(exp_var2*100, 2)}%)")
 
 ####################################################################################
 # Random Forest
@@ -187,26 +172,29 @@ test["same"] = (test["Species"] == test["prediction"])
 ####################################################################################
 # Post-ML Plots
 
-# plot the pca data again but with predictions for 2022
+# plot the pca data again but with predictions for 2022 (B, next to the beak PCA of every bird)
 different = test[~test["same"]]
-plt.figure(figsize=(6.4, 4.8))
-sns.scatterplot(data=test[test["same"]], x="PC(Beak Size)", y="PC(Beak Pointedness)", hue="Species", palette=color_map_hex, s=30, alpha=0.6, zorder=2)
+sns.scatterplot(data=test[test["same"]], x="PC(Beak Size)", y="PC(Beak Pointedness)", hue="Species", palette=color_map_hex, s=30, alpha=0.6, zorder=2,
+                ax=ax_rfc)
 for spp, color in color_map_hex.items():
     train_sub = training[training["Species"] == spp]
     if not train_sub.empty:
-        plt.scatter(train_sub["PC(Beak Size)"], train_sub["PC(Beak Pointedness)"], facecolors="none", edgecolors=color, marker="o", linewidths=0.8, s=20, alpha=0.5, zorder=1)
+        ax_rfc.scatter(train_sub["PC(Beak Size)"], train_sub["PC(Beak Pointedness)"], facecolors="none", edgecolors=color, marker="o", linewidths=0.8, s=20,
+                       alpha=0.5, zorder=1)
     test_sub = different[different["prediction"] == spp]
     if not test_sub.empty:
-        plt.scatter(test_sub["PC(Beak Size)"], test_sub["PC(Beak Pointedness)"], c=test_sub["Species"].map(color_map_hex), edgecolors=color, marker="o", linewidths=1.5, s=50, alpha=0.75, zorder=3)
+        ax_rfc.scatter(test_sub["PC(Beak Size)"], test_sub["PC(Beak Pointedness)"], c=test_sub["Species"].map(color_map_hex), edgecolors=color, marker="o",
+                       linewidths=1.5, s=50, alpha=0.75, zorder=3)
 train_handle = mlines.Line2D([], [], color="gray", marker="o", linestyle="None", markersize=6, markerfacecolor="None", markeredgewidth=1, label="training")
 test_handle = mlines.Line2D([], [], color="gray", marker="o", linestyle="None", markersize=6, markerfacecolor="gray", label="2022")
-plt.xlabel("PC1, Beak Size")
-plt.ylabel("PC2, Beak Pointedness")
-leg = plt.legend(title=None, handles=[train_handle, test_handle], loc="upper left")
-sns.despine(top=True, right=True, left=True, bottom=True)
-plt.tight_layout()
-plt.savefig(f"{HERE}/pca_rfc_ml.png", dpi=450, bbox_inches="tight", pad_inches=0.05)
-plt.close()
+ax_rfc.set_xlabel("PC1, Beak Size")
+ax_rfc.set_ylabel("PC2, Beak Pointedness")
+ax_rfc.legend(title=None, handles=[train_handle, test_handle], loc="upper left")
+sns.despine(ax=ax_rfc, top=True, right=True, left=True, bottom=True)
+fig_pca.tight_layout()
+add_panel_letters(fig_pca, [ax_pca, ax_rfc], anchor="label")
+fig_pca.savefig(f"{HERE}/beak_pca_rfc_ml.png", dpi=450, bbox_inches="tight", pad_inches=0.05)
+plt.close(fig_pca)
 
 # ancestry vs. beak PC plots: one row per PC (beak size, beak pointedness), one column per ancestry, each panel with its own axes, and a single
 # legend above
@@ -230,9 +218,10 @@ for row, (pc, pc_label) in enumerate(pcs.items()):
         handles, legend_labels = ax.get_legend_handles_labels()
         ax.get_legend().remove()
 sns.despine(top=True, right=True, left=True, bottom=True)
-plt.tight_layout()
-fig.legend(handles, [species_label(name) for name in legend_labels], loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=len(handles), frameon=False,
+plt.tight_layout(h_pad=3)  # room between the rows for the bottom row's panel letters
+fig.legend(handles, [species_label(name) for name in legend_labels], loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=len(handles), frameon=False,
            fontsize=16, markerscale=2, handletextpad=0.1)
+add_panel_letters(fig, axs.flatten(), fontsize=28, anchor="label", align=[[0, 3], [1, 4], [2, 5]])
 plt.savefig(f"{HERE}/anc_vs_PCs.png", dpi=450, bbox_inches="tight", pad_inches=0.05)
 plt.close()
 

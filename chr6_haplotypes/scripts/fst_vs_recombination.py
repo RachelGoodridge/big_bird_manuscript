@@ -5,7 +5,7 @@ import seaborn as sns
 from matplotlib.gridspec import GridSpec
 from scipy.optimize import least_squares
 from scipy.stats import spearmanr
-from common import CHROM, END, FST_WINDOWS, GMAP, OUTPUT, PEAK_REGIONS, START, WORK, save_figure, set_plot_theme, species_label
+from common import CHROM, END, FST_WINDOWS, GMAP, OUTPUT, PEAK_REGIONS, START, WORK, add_panel_letters, save_figure, set_plot_theme, species_label
 from ibis_common import ibd_label
 
 RESID_Z_THRESH = 3.5  # FST peaks: windows with FST at least this many SDs above that expected from their recombination rate
@@ -107,4 +107,5 @@ axes[0].tick_params(labelbottom=False)
 for ax in [ax_scatter] + axes:
     ax.grid(False)
     sns.despine(ax=ax)
+add_panel_letters(fig, [ax_scatter] + axes, fontsize=28, anchor="label")
 save_figure("fst_recombination.png", fig)

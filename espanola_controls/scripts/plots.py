@@ -10,7 +10,7 @@ from common import CONTROLS, FOUNDER, MERGE_GAP_CM, MIN_LENGTH, REPO, ORIGINAL, 
 _spec = importlib.util.spec_from_file_location("figures_common", f"{REPO}/figures_ibis/scripts/common.py")
 sys.modules["figures_common"] = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sys.modules["figures_common"])
-from figures_common import GROUPS, add_bird_info, format_year_axis, italicize_species_legend, order_groups, set_plot_theme, species_label  # noqa: E402
+from figures_common import GROUPS, add_bird_info, add_panel_letters, format_year_axis, italicize_species_legend, order_groups, set_plot_theme, species_label  # noqa: E402
 
 set_plot_theme()
 # with --min-length, the segments and plots of the minimum length test (see control_segments.py)
@@ -21,6 +21,15 @@ FILTER_NOTE = f"segments > {original_min_length():.1f} cM (gaps ≤ {MERGE_GAP_C
 os.makedirs(PLOTS, exist_ok=True)
 master = load_master()
 focal_birds = load_focal_birds()
+
+
+def add_filter_note(fig):
+    """With --min-length, the filter as the figure's title, above everything (the panel letters too). Call once the letters are added."""
+    if not FILTER_NOTE:
+        return
+    fig.canvas.draw()
+    top = max(t.get_window_extent().y1 for t in fig.texts) / fig.bbox.height  # the panel letters
+    fig.suptitle(FILTER_NOTE, fontsize=15, y=top + 6 / 72 / fig.get_figheight(), va="bottom")
 
 
 def save(name, fig):
@@ -66,9 +75,9 @@ for ax in axes[len(focal_birds):]:
     ax.axis("off")
 legend = axes[len(focal_birds)].legend(handles, labels, loc="center", frameon=False, fontsize=13, markerscale=1.5)
 italicize_species_legend(legend)
-if FILTER_NOTE:
-    fig.suptitle(FILTER_NOTE, fontsize=15)
-fig.tight_layout()
+fig.tight_layout(h_pad=2.5)  # room between the rows for the panel letters
+add_panel_letters(fig, axes[:len(focal_birds)], fontsize=28, anchor="label")  # not the legend's slot
+add_filter_note(fig)
 save("year_vs_frac_ibd_espanola.png", fig)
 
 
@@ -97,7 +106,7 @@ for k, (ax, focal) in enumerate(zip(axes, espanola)):
 handles, labels = axes[0].get_legend_handles_labels()
 legend = axes[0].legend(handles, labels, loc="upper left", bbox_to_anchor=(0.12, 1.0), frameon=False, fontsize=12, markerscale=1.3)
 italicize_species_legend(legend)
-if FILTER_NOTE:
-    fig.suptitle(FILTER_NOTE, fontsize=15)
-fig.tight_layout()
+fig.tight_layout(h_pad=3.5)  # room between the rows for the panel letters
+add_panel_letters(fig, axes[:len(espanola)], fontsize=28, anchor="label")
+add_filter_note(fig)
 save("frac_ibd_founder_vs_espanola.png", fig)

@@ -270,9 +270,8 @@ def plot_trait_scatter(ax, birds, x, y):
     return [Line2D([], [], color=color, marker="o", linestyle="None", markersize=6, label=s) for s, color in COLOR_MAP.items() if s in set(birds["Species"])]
 
 
-def plot_allometry(birds, fit_birds, fit_label, path):
-    """Beak size vs. body size (outline width = fraction of SNPs in IBD) with a regression fit to fit_birds."""
-    fig, ax = plt.subplots(figsize=(8, 6))
+def plot_allometry(ax, birds, fit_birds, fit_label):
+    """Beak size vs. body size (outline width = fraction of SNPs in IBD) with a regression fit to fit_birds. Returns the legend handles."""
     handles = plot_trait_scatter(ax, birds, "PC(Body Size)", "PC(Beak Size)")
 
     fit = stats.linregress(fit_birds["PC(Body Size)"], fit_birds["PC(Beak Size)"])
@@ -280,10 +279,7 @@ def plot_allometry(birds, fit_birds, fit_label, path):
     ax.plot(x, fit.intercept + fit.slope * x, color="black", linewidth=2)
     ax.text(0.05, 0.99, fit_label, transform=ax.transAxes, ha="left", va="top", fontsize=11.5)
     ax.text(0.05, 0.94, f"$R^2$ = {fit.rvalue ** 2:.3f}", transform=ax.transAxes, ha="left", va="top", fontsize=11.5)
-
-    style_legend(ax, handles=handles, bbox_to_anchor=(1, 1), loc="upper left")
-    plt.tight_layout()
-    save_figure(path, fig)
+    return handles
 
 
 ############################ negative controls as founders ############################
