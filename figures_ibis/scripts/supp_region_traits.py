@@ -9,14 +9,14 @@ from ibis_common import IBD_F
 _spec = importlib.util.spec_from_file_location("association_common", f"{ASSOCIATION}/scripts/common.py")
 sys.modules["association_common"] = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sys.modules["association_common"])
-from association_common import CHR6_REGION, CHRZ_REGION, TRAITS, plot_region_box, region_lmm, region_test_birds
+from association_common import CHR6_REGION, TRAITS, plot_region_box, region_lmm, region_test_birds
 
 set_plot_theme()
 spp = "scandens"
 chrom_codes = {name: code for code, name in load_chromosomes().items()}
 
-# the regions where traits are associated with IBD in scandens: chromosome 6 (beak pointedness) and chrZ (body size)
-for chrom_name, start, end in [CHR6_REGION, CHRZ_REGION]:
+# the region where beak pointedness is associated with IBD in scandens: chromosome 6
+for chrom_name, start, end in [CHR6_REGION]:
     # the scandens of the IBD-phenotype association test (traits fit within them) with at least half of the region in IBD, or none
     birds, eig = region_test_birds(spp, chrom_codes[chrom_name], start, end)
 

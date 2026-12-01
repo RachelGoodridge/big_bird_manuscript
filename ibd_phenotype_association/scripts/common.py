@@ -68,10 +68,6 @@ REGION_GROUPS = ["No IBD", f"IBD ≥ {REGION_COVERAGE:.0%}"]
 # falling off sharply on either side), tested as a whole in supp_region_traits.py and figure 4: chromosome name, start, end (bp)
 CHR6_REGION = ("6", 10_000_000, 30_500_000)
 
-# stretch of chrZ where body size is associated with IBD in scandens (FDR-significant windows from 16.0 to 60.9 Mb, with only short gaps; the
-# false positive region excluded at 27.5-32.4 Mb has no IBD), tested as a whole in supp_region_traits.py: chromosome name, start, end (bp)
-CHRZ_REGION = ("Z", 16_000_000, 61_000_000)
-
 
 def region_test_birds(spp, chrom, start, end):
     """A region-wide version of the window test (chrom: IBIS chromosome code, start / end in bp). The species' tested birds with at least

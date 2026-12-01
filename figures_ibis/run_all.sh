@@ -10,7 +10,7 @@ python scripts/fig_4_combined.py  # beak pointedness vs IBD (genome-wide, chr6 L
 
 # supplementary figures
 python scripts/supp_beak_shape.py
-python scripts/supp_region_traits.py  # chr6 and chrZ regions (needs ibd_phenotype_association output)
+python scripts/supp_region_traits.py  # chr6 region (needs ibd_phenotype_association output)
 python scripts/supp_relative_abundance.py
 python scripts/supp_anc_con.py
 python scripts/supp_ideogram.py
