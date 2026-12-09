@@ -6,10 +6,10 @@ from matplotlib.colors import Normalize
 from matplotlib.path import Path
 from matplotlib.gridspec import GridSpec
 from common import (FOCAL_SPECIES, add_freq_colorbar, add_panel_letters, chromosome_lengths, ibd_frequency_profiles,
-                    load_bim, load_chromosome_labels, load_master, save_figure, set_genome_plot_theme)
+                    load_bim, load_chromosome_labels, load_master, save_figure, set_genome_plot_theme, species_label)
 
 set_genome_plot_theme()
-YEARS = [2002, 2022]  # one panel per year, on the same color scale as the Manhattan track figure
+YEARS = [2002, 2005, 2012, 2022]  # one row per year (2002 and 2022 as in figure 2E), on the same color scale for every year
 BIN_SIZE = 0.1
 
 
@@ -109,16 +109,15 @@ def draw_chromosome(ax, chrom_len_mb, max_len_mb, bin_centers, freq, x_center, h
 
 
 ########################### FIGURE LAYOUT ###########################
-PANEL_SIZE = (30, 13)  # inches, of each year's ideogram
-PANEL_OVERLAP = 1.8   # inches the panels' boxes overlap (only the empty space below a panel's chromosome labels and above the next one's titles)
+PANEL_SIZE = (30, 9.8)  # inches, of each year's ideogram (short enough that the four years fit a page: about 7 x 9 inches when scaled)
+PANEL_OVERLAP = 0.8   # inches the panels' boxes overlap (only the empty space below a panel's chromosome labels and above the next one's titles)
+COLORBAR_SPACE = 0.96  # inches added below the last year for the colorbars (one per species, horizontal, under chr. 14-28; they also use the
+                       # empty space below the last year's chromosome labels): the same blank space above them as between the years
 
 
 def plot_ideogram(fig, year_choice, profiles, panel_bottom):
     """One year's ideogram in a PANEL_SIZE box of fig whose bottom edge is panel_bottom inches above the figure's. Returns each species' top axes."""
-    SPECIES_CONFIG = {
-        "fortis":   {"cmap": "Blues",  "title": r"$\it{G.\,fortis}$ " + f"({year_choice})"},
-        "scandens": {"cmap": "Greens", "title": r"$\it{G.\,scandens}$ " + f"({year_choice})"},
-    }
+    SPECIES_CONFIG = {species: {"cmap": CMAPS[species], "title": f"{species_label(species)} ({year_choice})"} for species in FOCAL_SPECIES}
 
     # the 14 largest autosomes (1-12) and chrZ (at the end) on top, the 16 small autosomes (13 on, magnified) below
     autosomes     = [c for c in chroms_ordered if chr_dict[c] != "Z"]
@@ -194,23 +193,28 @@ def plot_ideogram(fig, year_choice, profiles, panel_bottom):
             ax.yaxis.set_label_coords(-0.055, (y_label_pos - ax.get_ylim()[0]) / (ax.get_ylim()[1] - ax.get_ylim()[0]))
 
             if row_idx == 0:
-                ax.set_title(cfg["title"], fontsize=FS_TITLE, fontfamily="DejaVu Serif", pad=6, color="#111111")
-
-    # colorbars in the top row's empty last slot (above chr29 (LGE22), next to chrZ), from the chromosomes' base to the top of the panel
-    fig.canvas.draw()
-    for species, cfg in SPECIES_CONFIG.items():
-        ax = axes_grid[(0, species)]
-        to_fig = ax.transData + fig.transFigure.inverted()
-        (x0, y0), (_, y1) = to_fig.transform([(len(top_chroms) * X_SPACING, 0), (0, ax.get_ylim()[1])])
-        add_freq_colorbar(fig, [x0, y0, 0.010, y1 - y0], cfg["cmap"], vmax)
+                ax.set_title(cfg["title"], fontsize=FS_TITLE, pad=6, color="#111111")
 
     return [axes_grid[(0, species)] for species in FOCAL_SPECIES]
 
 
-# the years stacked (2002 on top, 2022 below), each at the size it had as its own figure; one panel per species and year
-# (A: fortis 2002, B: scandens 2002, C: fortis 2022, D: scandens 2022)
-fig = plt.figure(figsize=(PANEL_SIZE[0], len(YEARS) * PANEL_SIZE[1] - (len(YEARS) - 1) * PANEL_OVERLAP))
+CMAPS = {"fortis": "Blues", "scandens": "Greens"}
+
+
+# the years stacked (earliest on top), each at the size it had as its own figure; one panel per species and year, lettered row by row
+# (A: fortis 2002, B: scandens 2002, C: fortis 2005, ...)
+fig = plt.figure(figsize=(PANEL_SIZE[0], len(YEARS) * PANEL_SIZE[1] - (len(YEARS) - 1) * PANEL_OVERLAP + COLORBAR_SPACE))
 top_axes = [ax for k, year in enumerate(YEARS)
-            for ax in plot_ideogram(fig, year, profiles_by_year[year], (len(YEARS) - 1 - k) * (PANEL_SIZE[1] - PANEL_OVERLAP))]
-add_panel_letters(fig, top_axes, fontsize=32, pad=6, align=[[0, 2], [1, 3]], anchor="label")  # letters level with the species titles
+            for ax in plot_ideogram(fig, year, profiles_by_year[year], COLORBAR_SPACE + (len(YEARS) - 1 - k) * (PANEL_SIZE[1] - PANEL_OVERLAP))]
+
+# one horizontal colorbar per species in the space below the last year, from the left edge of chr. 14 to the right edge of chr. 28 of the
+# small chromosomes' row (which has the same x axis as the top row's axes)
+bottom_labels = [str(chr_dict[c]) for c in chroms_ordered if chr_dict[c] != "Z"][14:]
+for species, ax in zip(FOCAL_SPECIES, top_axes):
+    to_fig = ax.transData + fig.transFigure.inverted()
+    x0 = to_fig.transform((bottom_labels.index("14") * X_SPACING, 0))[0]
+    x1 = to_fig.transform((bottom_labels.index("28") * X_SPACING + CHROM_WIDTH, 0))[0]
+    add_freq_colorbar(fig, [x0, 1.0 / fig.get_figheight(), x1 - x0, 0.35 / fig.get_figheight()], CMAPS[species], vmax, orientation="horizontal")
+columns = [list(range(col, len(top_axes), len(FOCAL_SPECIES))) for col in range(len(FOCAL_SPECIES))]  # each species' panels share a column
+add_panel_letters(fig, top_axes, fontsize=32, pad=6, align=columns, anchor="label")  # letters level with the species titles
 save_figure("supplement/IBD_ideogram.png", fig)

@@ -458,11 +458,11 @@ def set_genome_plot_theme():
                          "xtick.color": "black", "ytick.color": "black", "xtick.major.size": 0, "ytick.major.size": 0})
 
 
-def add_freq_colorbar(fig, rect, cmap, vmax, label=ibd_label("IBD frequency"), fontsize=17):
-    """Vertical colorbar of IBD segment frequency from 0 to vmax."""
+def add_freq_colorbar(fig, rect, cmap, vmax, label=ibd_label("IBD frequency"), fontsize=17, orientation="vertical"):
+    """Colorbar of IBD segment frequency from 0 to vmax (vertical, or horizontal with the label below)."""
     sm = cm.ScalarMappable(cmap=cmap, norm=Normalize(vmin=0, vmax=vmax))
     sm.set_array([])
-    cb = fig.colorbar(sm, cax=fig.add_axes(rect))
+    cb = fig.colorbar(sm, cax=fig.add_axes(rect), orientation=orientation)
     cb.ax.tick_params(labelsize=fontsize)
     tick_vals = np.linspace(0, vmax, 5)
     cb.set_ticks(tick_vals)
