@@ -18,7 +18,7 @@ _spec = importlib.util.spec_from_file_location("figures_common", f"{REPO}/figure
 sys.modules["figures_common"] = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sys.modules["figures_common"])
 from ibis_common import ibd_label
-from figures_common import (COLOR_MAP, FOCAL_SPECIES, WINDOW_COVERAGE, add_beak_body_ratio, add_bill_pcs, add_body_pc, drop_chrz_missing,
+from figures_common import (COLOR_MAP, FOCAL_SPECIES, PLOT_NAMES, WINDOW_COVERAGE, add_beak_body_ratio, add_bill_pcs, add_body_pc, drop_chrz_missing,
                             eigen_grm, lmm_lrt, load_bim, load_chromosomes, load_founder_coef, load_loco_grm, load_master,
                             load_trimmed_segments, make_windows, set_plot_theme, species_label, window_coverage)
 
@@ -148,7 +148,8 @@ def plot_manhattan(ax, sub, genome, spp, y_col, y_label, show_threshold, combine
     """Manhattan plot of one species x trait (sub: its rows of load_results), colored by alternating chromosome. With show_threshold, a line at the
     largest p-value still significant at the FDR cutoff; otherwise significant windows in red and a line at no effect. The tested windows are
     plotted side by side in genome order (x = the window's index), so the parts of the genome that were not tested take no space. Chromosomes from
-    combine_from on are too small for their own x tick label: each run of consecutively numbered ones shares one (LGE22 and Z keep their own).
+    combine_from on are too small for their own x tick label: each run of consecutively numbered ones shares one (LGE22 is labeled 29, so it
+    joins the run before it; Z keeps its own).
     Returns sub with each window's x position ("x")."""
     order = {c: i for i, c in enumerate(genome.index)}
     sub = sub.sort_values("window_start").sort_values("chrom", key=lambda c: c.map(order), kind="stable").assign(x=np.arange(len(sub)))
@@ -166,11 +167,15 @@ def plot_manhattan(ax, sub, genome, spp, y_col, y_label, show_threshold, combine
         ax.axhline(0, color="darkgray", linewidth=1, zorder=3)
 
     # x ticks centered under each chromosome's tested windows, with each run of consecutively numbered small chromosomes sharing one (e.g. "13-15")
-    split = chroms.index(combine_from)
+    # (labels use the plotted chromosome names, PLOT_NAMES; the returned windows keep the reference's names)
+    label = {c: PLOT_NAMES.get(c, c) for c in chroms}
+    name = {v: c for c, v in label.items()}
+    labels = [label[c] for c in chroms]
+    split = labels.index(combine_from)
     first, last = sub.groupby("chrom", sort=False)["x"].min(), sub.groupby("chrom", sort=False)["x"].max()
-    groups = [[c] for c in chroms[:split]] + chromosome_runs(chroms[split:])
+    groups = [[name[l] for l in run] for run in [[l] for l in labels[:split]] + chromosome_runs(labels[split:])]
     ax.set_xticks([(first[group[0]] + last[group[-1]]) / 2 for group in groups])
-    ax.set_xticklabels([group[0] if len(group) == 1 else f"{group[0]}-{group[-1]}" for group in groups], fontsize=tick_fontsize)
+    ax.set_xticklabels([label[group[0]] if len(group) == 1 else f"{label[group[0]]}-{label[group[-1]]}" for group in groups], fontsize=tick_fontsize)
     ax.set_xlim(-0.5, len(sub) - 0.5)
     ax.set_xlabel("Chromosome")
     ax.set_ylabel(y_label)

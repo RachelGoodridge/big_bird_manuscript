@@ -221,6 +221,15 @@ def load_chr_map(path="dataset/chr_map.txt"):
     return chr_map.set_index("Value")["Key"].to_dict()
 
 
+# chromosome names as shown in plots, where they differ from the reference's (only for labels: data lookups keep the reference's names)
+PLOT_NAMES = {"LGE22": "29"}
+
+
+def load_chr_labels(path="dataset/chr_map.txt"):
+    """As load_chr_map, but with the chromosome names as shown in plots (PLOT_NAMES: LGE22 as 29)."""
+    return {code: PLOT_NAMES.get(name, name) for code, name in load_chr_map(path).items()}
+
+
 def assign_y_levels(chrom_df, n_ind=None):
     """Stack segments on one chromosome into non-overlapping tracks for plotting (optionally scaled by n_ind)."""
     chrom_df = chrom_df.sort_values(by=["phys_start_pos", "length_Mb"], ascending=[True, False]).reset_index(drop=True)

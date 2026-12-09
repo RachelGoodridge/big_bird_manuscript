@@ -3,7 +3,7 @@ import pandas as pd
 import seaborn as sns
 from matplotlib.gridspec import GridSpec
 from common import (FOCAL_SPECIES, GROUPS, add_bill_pcs, add_freq_colorbar, add_panel_letters, chromosome_lengths, format_year_axis, founder_ibd_per_bird,
-                    ibd_frequency_profiles, italicize_species_legend, load_bim, load_chromosomes, load_master, load_measured_fortis_scandens,
+                    ibd_frequency_profiles, italicize_species_legend, load_bim, load_chromosome_labels, load_master, load_measured_fortis_scandens,
                     order_groups, plot_ibd_over_time, plot_ibd_track, plot_trait_means, save_figure, set_plot_theme, yearly_summary,
                     yearly_trait_summary)
 
@@ -34,7 +34,7 @@ focal = birds["Species"].isin(FOCAL_SPECIES)
 birds = pd.concat([birds[focal].sample(frac=1, random_state=1), birds[~focal]])
 
 # (e) IBD frequency along the genome in each year, on a color scale shared by both years and species
-chr_dict = load_chromosomes()
+chr_dict = load_chromosome_labels()
 chrom_lengths = chromosome_lengths(load_bim())
 profiles = {year: ibd_frequency_profiles(master, year, chrom_lengths, BIN_SIZE) for year in YEARS}
 vmax = max(fq.max() for p in profiles.values() for _, fq in p.values())

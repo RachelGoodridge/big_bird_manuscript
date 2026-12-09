@@ -19,6 +19,7 @@ ibd_phenotype_association/grm/
 ibd_phenotype_association/grm_build.log
 ibd_phenotype_association/scripts/__pycache__/
 illustrations/scripts/__pycache__/
+load_proxy/
 locus_genotyping/data/autosomes_Daphne_cluster1_multivariate_PCsp_lmm4.bin.pos.genos
 locus_genotyping/scripts/__pycache__/
 locus_genotyping/work/

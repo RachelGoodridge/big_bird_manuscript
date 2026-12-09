@@ -2,10 +2,10 @@ import math
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-from common import assign_y_levels, ibd_label, load_chr_map, load_master, negative_controls, read_bed, set_plot_theme
+from common import assign_y_levels, ibd_label, load_chr_labels, load_master, negative_controls, read_bed, set_plot_theme
 
 set_plot_theme()
-chr_dict = load_chr_map()
+chr_dict = load_chr_labels()
 
 # get the negative control segments and the excluded regions (positions in Mb)
 seg = pd.read_pickle("output/seg_all_founder.pkl")

@@ -6,7 +6,7 @@ from matplotlib.colors import Normalize
 from matplotlib.path import Path
 from matplotlib.gridspec import GridSpec
 from common import (FOCAL_SPECIES, add_freq_colorbar, add_panel_letters, chromosome_lengths, ibd_frequency_profiles,
-                    load_bim, load_chromosomes, load_master, save_figure, set_genome_plot_theme)
+                    load_bim, load_chromosome_labels, load_master, save_figure, set_genome_plot_theme)
 
 set_genome_plot_theme()
 YEARS = [2002, 2022]  # one panel per year, on the same color scale as the Manhattan track figure
@@ -14,7 +14,7 @@ BIN_SIZE = 0.1
 
 
 ########################### LOAD DATA ###########################
-chr_dict = load_chromosomes()
+chr_dict = load_chromosome_labels()
 chroms_ordered = list(chr_dict.keys())
 chrom_lengths = chromosome_lengths(load_bim())
 master = load_master()
@@ -196,7 +196,7 @@ def plot_ideogram(fig, year_choice, profiles, panel_bottom):
             if row_idx == 0:
                 ax.set_title(cfg["title"], fontsize=FS_TITLE, fontfamily="DejaVu Serif", pad=6, color="#111111")
 
-    # colorbars in the top row's empty last slot (above LGE22, next to chrZ), from the chromosomes' base to the top of the panel
+    # colorbars in the top row's empty last slot (above chr29 (LGE22), next to chrZ), from the chromosomes' base to the top of the panel
     fig.canvas.draw()
     for species, cfg in SPECIES_CONFIG.items():
         ax = axes_grid[(0, species)]

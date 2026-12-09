@@ -4,7 +4,7 @@ import sys
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-from common import assign_y_levels, ibd_label, load_chr_map, read_bim, set_plot_theme
+from common import assign_y_levels, ibd_label, load_chr_labels, read_bim, set_plot_theme
 
 # the panel letters of the manuscript figures (figures_ibis; loaded by path since both files are named common.py)
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -14,7 +14,7 @@ _spec.loader.exec_module(sys.modules["figures_common"])
 from figures_common import add_panel_letters  # noqa: E402
 
 set_plot_theme()
-chr_dict = load_chr_map()
+chr_dict = load_chr_labels()
 bim = read_bim("plink/dataset")
 
 # get the data set before trimming

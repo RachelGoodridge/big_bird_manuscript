@@ -28,7 +28,7 @@ ASSOCIATION = f"{REPO}/ibd_phenotype_association"  # LOCO GRMs and the IBD-pheno
 _spec = importlib.util.spec_from_file_location("ibis_common", f"{IBIS}/scripts/common.py")
 sys.modules["ibis_common"] = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sys.modules["ibis_common"])
-from ibis_common import COLOR_MAP, DESCENDANT_LINEAGES, FOUNDER, UNSAMPLED_YEARS, load_chr_map, load_master, ibd_label, negative_controls, read_bim, set_plot_theme, species_label
+from ibis_common import COLOR_MAP, DESCENDANT_LINEAGES, FOUNDER, PLOT_NAMES, UNSAMPLED_YEARS, load_chr_labels, load_chr_map, load_master, ibd_label, negative_controls, read_bim, set_plot_theme, species_label
 
 # axis label for the fraction of SNPs in IBD with the founder
 IBD_LABEL = ibd_label("Proportion of SNPs in IBD")
@@ -47,6 +47,11 @@ def load_bim():
 def load_chromosomes():
     """Map from the integer chromosome codes used by IBIS to chromosome names (without "chr")."""
     return load_chr_map(f"{IBIS}/dataset/chr_map.txt")
+
+
+def load_chromosome_labels():
+    """As load_chromosomes, but with the chromosome names as shown in plots (LGE22 as 29)."""
+    return load_chr_labels(f"{IBIS}/dataset/chr_map.txt")
 
 
 # birds with more than this fraction of chrZ missing (females whose low coverage, hemizygous chrZ calls were set to missing) are left out of
@@ -112,6 +117,16 @@ def yearly_summary(birds):
     summary = pd.DataFrame({"fraction_snps_ibd_mean": grouped.mean(), "count_all": grouped.count(),
                             "count_ibd": grouped.apply(lambda x: (x > 0).sum())}).reset_index().rename(columns={"Year_alive": "Year"})
     summary["ibd_fraction"] = summary["count_ibd"] / summary["count_all"]
+    summary["spp_fraction"] = summary["count_all"] / summary.groupby("Year")["count_all"].transform("sum")
+    return summary
+
+
+def yearly_abundance(master):
+    """Per year and species / lineage: birds alive and relative abundance, counting every bird recorded in the master database (whether
+    measured / genotyped or not; master from load_master)."""
+    birds = add_bird_info(master[["meaningful.unique"]].rename(columns={"meaningful.unique": "ind"}), master)
+    summary = expand_years_alive(birds).groupby(["Year_alive", "Species"]).size().rename("count_all").reset_index()
+    summary = summary.rename(columns={"Year_alive": "Year"})
     summary["spp_fraction"] = summary["count_all"] / summary.groupby("Year")["count_all"].transform("sum")
     return summary
 
@@ -245,14 +260,14 @@ def plot_beak_vs_ibd(ax, birds, y_col, show_legend, point_size=25, line_width=2,
 
 ############################ allometry ############################
 def load_allometry_birds():
-    """Daphne birds in the IBIS run, the founder, and Española conirostris, with IBD fraction and body / beak size PCs."""
+    """Every measured Daphne bird (genotyped or not, the founder included) and Española conirostris, with IBD fraction and body / beak size
+    PCs."""
     master = load_master(island=None)
-    ibis_birds = set(load_founder_coef()["ind"]) | {FOUNDER}
-    daphne = (master["Island"] == "Daphne") & master["meaningful.unique"].isin(ibis_birds)
+    daphne = master["Island"] == "Daphne"
     conirostris = (master["Island"] == "Espanola") & (master["Species"] == "conirostris")
     birds = master[daphne | conirostris].dropna(subset=["bill.length", "bill.depth", "bill.width", "weight", "wing", "tarsus"]).copy()
 
-    # IBD with the founder (0 for conirostris and the founder, which were not tested)
+    # IBD with the founder (0 for birds not in the IBIS run, conirostris, and the founder, which were not tested)
     ibd = founder_ibd_per_bird(load_master()).set_index("ind")["fraction_snps_ibd"]
     birds["fraction_snps_ibd"] = birds["meaningful.unique"].map(ibd).fillna(0)
 
@@ -456,7 +471,7 @@ def add_freq_colorbar(fig, rect, cmap, vmax, label=ibd_label("IBD frequency"), f
     return cb
 
 
-def plot_ibd_track(fig, ax, profiles, years, chr_dict, chrom_lengths, vmax, bin_size=0.1, fontsize=15, combine=(("13", "15"), ("17", "28"))):
+def plot_ibd_track(fig, ax, profiles, years, chr_dict, chrom_lengths, vmax, bin_size=0.1, fontsize=15, combine=(("13", "15"), ("17", "29"))):
     """Manhattan-style tracks of IBD segment frequency: chromosomes laid end to end, one track per species and year
     (fortis then scandens, years in the given order), colored by frequency on a 0 to vmax scale (gray where no IBD).
     Each (first, last) run of chromosomes in combine shares one x tick label."""

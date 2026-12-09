@@ -15,7 +15,7 @@ from common import CONTROLS, FOUNDER, MERGE_GAP_CM, MIN_LENGTH, ORIGINAL, REPO, 
 _spec = importlib.util.spec_from_file_location("figures_common", f"{REPO}/figures_ibis/scripts/common.py")
 sys.modules["figures_common"] = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sys.modules["figures_common"])
-from figures_common import FOCAL_SPECIES, add_freq_colorbar, chromosome_lengths, load_bim, load_chromosomes, set_genome_plot_theme, species_label  # noqa: E402
+from figures_common import FOCAL_SPECIES, add_freq_colorbar, chromosome_lengths, load_bim, load_chromosome_labels, set_genome_plot_theme, species_label  # noqa: E402
 
 TEST = "--min-length" in sys.argv[1:]
 OUT_DIR = MIN_LENGTH if TEST else CONTROLS
@@ -25,7 +25,7 @@ BIN_SIZE = 0.1  # Mb, as figure 2E
 
 set_genome_plot_theme()
 master = load_master().set_index("meaningful.unique")
-chr_dict = load_chromosomes()
+chr_dict = load_chromosome_labels()
 chroms = list(chr_dict.keys())
 chrom_lengths = chromosome_lengths(load_bim())
 focal_birds = load_focal_birds()
@@ -102,10 +102,10 @@ for spp in FOCAL_SPECIES:
     ys = [row_y[(spp, f)] for f in focal_birds]
     ax.text(0, (min(ys) + max(ys) + TRACK) / 2, species_label(spp), transform=species_trans, ha="center", va="center", rotation=90, fontsize=FONT + 3)
 
-# as in figure 2E: runs of small chromosomes share one tick (13-15, 17-28), centered under them; the others (LGE22 and Z too) have their own
+# as in figure 2E: runs of small chromosomes share one tick (13-15, 17-29, with LGE22 shown as 29), centered under them; the others (Z too) have their own
 names = [str(chr_dict[c]) for c in chroms]
 groups = [[c] for c in chroms]
-for first, last in [("13", "15"), ("17", "28")]:
+for first, last in [("13", "15"), ("17", "29")]:
     run = chroms[names.index(first):names.index(last) + 1]
     groups = [g for g in groups if g[0] not in run] + [run]
 groups.sort(key=lambda g: chroms.index(g[0]))

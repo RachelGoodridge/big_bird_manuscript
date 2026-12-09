@@ -12,23 +12,24 @@ START, END = 1981, 2022
 FOUNDER_YEARS = (1981, 1994)  # years the founder was on Daphne
 A_LINE_START = 1987           # founder x a fortis-scandens hybrid (drawn as fortis, to keep the diagram simple)
 B_LINE_START = 1991           # founder x fortis
-BIG_BIRDS_START = 2006        # the B line from here on
+BIG_BIRDS_START = 2005        # the B line from here on (the first Big Bird is alive in 2005, the last B line bird in 2004)
 OUTCROSS = 2011               # Big Birds x scandens
 FADE_START = 2012             # the A line and the Big Birds fade from here to END
 FADE_SPREAD = 0.45            # how the fade runs (a bell-curve-like rise): smaller turns white sooner after FADE_START; it starts and ends
                               # gradually, with no visible edge at FADE_START
 GENE_FLOW_START = 2000        # fortis <-> scandens gene flow, more and more frequent from here on
 
-# each tube: color, horizontal center, and half-width at the given years (straight lines in between)
+# each tube: color, horizontal center, and half-width at the given years (straight lines in between, with the corners rounded)
 TUBES = {
     "scandens":  dict(color=COLOR_MAP["scandens"],  center=1.50,  years=[START, END],                         half_width=[0.55, 0.90]),
-    "fortis":    dict(color=COLOR_MAP["fortis"],    center=4.60,  years=[START, END],                         half_width=[0.95, 0.65]),
-    "A line":    dict(color=COLOR_MAP["A line"],    center=7.40,  years=[A_LINE_START, 1992, END],            half_width=[0.18, 0.45, 0.15]),
-    "B line":    dict(color=COLOR_MAP["B line"],    center=10.20, years=[B_LINE_START, BIG_BIRDS_START],      half_width=[0.18, 0.36]),
-    "Big Birds": dict(color=COLOR_MAP["Big Birds"], center=10.20, years=[BIG_BIRDS_START, FADE_START, END],   half_width=[0.36, 0.48, 0.48]),
+    "fortis":    dict(color=COLOR_MAP["fortis"],    center=4.60,  years=[START, END],                         half_width=[0.95, 0.73]),
+    "A line":    dict(color=COLOR_MAP["A line"],    center=7.40,  years=[A_LINE_START, 1991, 1996, FADE_START, END], half_width=[0.18, 0.45, 0.15, 0.15, 0.0]),
+    "B line":    dict(color=COLOR_MAP["B line"],    center=10.20, years=[B_LINE_START, BIG_BIRDS_START],      half_width=[0.18, 0.18]),
+    "Big Birds": dict(color=COLOR_MAP["Big Birds"], center=10.20, years=[BIG_BIRDS_START, 2010, END],             half_width=[0.18, 0.48, 0.0]),
     "founder":   dict(color=COLOR_MAP["founder"],   center=12.90, years=list(FOUNDER_YEARS),                  half_width=[0.07, 0.07]),
 }
 FADING = ["A line", "Big Birds"]
+CORNER_ROUNDING = 1.5  # years on each side of a tube's corner over which it is rounded off (0: sharp corners)
 FILL_TINT = 0.55     # how much lighter the tubes' fill is than their outline
 THICK, THIN = 3.2, 0.7  # line widths of the events and of the gene flow
 HALO_OPACITY = 0.6      # of the white band under an event's arrow where it crosses a tube (0: no band)
@@ -41,7 +42,16 @@ LAST_GAP = 0.2
 def edges(name, year):
     """Left and right edge of a tube in a year."""
     t = TUBES[name]
+    year = np.asarray(year, dtype=float)
     half = np.interp(year, t["years"], t["half_width"])
+    for corner, width in zip(t["years"][1:-1], t["half_width"][1:-1]):
+        # near a corner, a quadratic Bezier curve from the point CORNER_ROUNDING years before it to the one after it, pulled toward the corner
+        r = CORNER_ROUNDING
+        if r > 0:
+            before, after = np.interp([corner - r, corner + r], t["years"], t["half_width"])
+            s = np.clip((year - corner + r) / (2 * r), 0, 1)
+            curve = (1 - s) ** 2 * before + 2 * s * (1 - s) * width + s ** 2 * after
+            half = np.where(np.abs(year - corner) < r, curve, half)
     return t["center"] - half, t["center"] + half
 
 
@@ -55,7 +65,7 @@ def draw_tube(ax, name, zorder):
     """A tube: lighter fill with its two sides outlined. Fading tubes are covered from FADE_START to END by white of rising opacity (on the
     white page this looks the same as the tube turning transparent, without a seam where the fade starts)."""
     t = TUBES[name]
-    years = np.array(t["years"])
+    years = np.linspace(t["years"][0], t["years"][-1], 400)
     left, right = np.array([edges(name, y) for y in years]).T
     ax.add_patch(Polygon(np.column_stack([np.concatenate([left, right[::-1]]), np.concatenate([years, years[::-1]])]), closed=True,
                          facecolor=tint(t["color"], FILL_TINT), edgecolor="none", zorder=zorder))
