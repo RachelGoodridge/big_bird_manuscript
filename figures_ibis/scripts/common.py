@@ -8,6 +8,7 @@ import matplotlib.cm as cm
 import matplotlib.pyplot as plt
 import matplotlib.transforms as mtransforms
 import seaborn as sns
+import statsmodels.api as sm
 from matplotlib.colors import Normalize
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
@@ -222,13 +223,15 @@ def plot_trait_means(ax, mean, sd, point_size, trait, point_scale=1, line_scale=
 
 ############################ beak shape vs IBD ############################
 def load_ibd_beak_birds(master):
-    """Birds carrying IBD with the founder, with beak measurements and the beak PCs fit on them."""
+    """Birds carrying IBD with the founder, with beak and body measurements, sex (male = 0, female = 1; missing for some), and the beak and body
+    size PCs fit on all of them together (every group), so all species share the same axes."""
     birds = founder_ibd_per_bird(master)
     birds = birds[birds["fraction_snps_ibd"] > 0].sort_values(by="ind")
     birds = order_groups(birds, GROUPS)
-    for col in ["bill.length", "bill.depth", "bill.width"]:
-        birds[col] = birds["ind"].map(master.set_index("meaningful.unique")[col])
-    return add_bill_pcs(birds.dropna(subset=["bill.length", "bill.depth", "bill.width"]))
+    info = master.set_index("meaningful.unique")
+    for col in ["bill.length", "bill.depth", "bill.width", "weight", "wing", "tarsus", "sex"]:
+        birds[col] = birds["ind"].map(info[col])
+    return add_body_pc(add_bill_pcs(birds.dropna(subset=["bill.length", "bill.depth", "bill.width", "weight", "wing", "tarsus"])))
 
 
 def format_pvalue(p):
@@ -240,16 +243,30 @@ def format_pvalue(p):
         return f"p = {p:.2f}"
 
 
+BEAK_IBD_COVARIATES = ["sex", "PC(Body Size)"]  # fixed covariates of the beak ~ IBD fits (no relatedness matrix: the genome-wide IBD fraction
+                                                 # is itself much of what relates these birds, so a genome-wide GRM would absorb its effect)
+
+
+def fit_beak_vs_ibd(group, y_col):
+    """Least squares fit of a beak trait on the genome-wide fraction of SNPs in IBD, with BEAK_IBD_COVARIATES, for one species' birds (those with
+    known sex). Returns the fit (statsmodels) and the birds used."""
+    group = group.dropna(subset=BEAK_IBD_COVARIATES)
+    X = sm.add_constant(group[["fraction_snps_ibd"] + BEAK_IBD_COVARIATES].astype(float))
+    return sm.OLS(group[y_col].astype(float), X).fit(), group
+
+
 def plot_beak_vs_ibd(ax, birds, y_col, show_legend, point_size=25, line_width=2, stats_fontsize="small", stats_y=(1.11, 1.03)):
-    """A beak trait against the genome-wide fraction of SNPs in IBD for every group, with a linear fit (and R^2, p) for fortis and scandens
-    (stats printed above the panel at heights stats_y, in axes fractions)."""
+    """A beak trait against the genome-wide fraction of SNPs in IBD for every group, with a fit for fortis and scandens (fit_beak_vs_ibd: the
+    trait on IBD, sex and body size; the line is the IBD effect with sex and body size at the species' means, and the IBD slope and its p-value
+    are printed above the panel at heights stats_y, in axes fractions)."""
     sns.scatterplot(x="fraction_snps_ibd", y=y_col, hue="Species", palette=COLOR_MAP, data=birds, s=point_size, alpha=0.75, ax=ax, zorder=2, legend=show_legend)
 
     for y_text, (species, group) in zip(stats_y, birds[birds["Species"].isin(FOCAL_SPECIES)].groupby("Species", observed=True)):
-        fit = stats.linregress(group["fraction_snps_ibd"], group[y_col])
-        x_sorted = np.sort(group["fraction_snps_ibd"])
-        ax.plot(x_sorted, fit.intercept + fit.slope * x_sorted, color=COLOR_MAP[species], linewidth=line_width)
-        label = rf"{species_label(species)}: $R^2$ = {fit.rvalue ** 2:.3f}, {format_pvalue(fit.pvalue)}"
+        fit, used = fit_beak_vs_ibd(group, y_col)
+        x_sorted = np.sort(used["fraction_snps_ibd"])
+        at_means = fit.params["const"] + sum(fit.params[c] * used[c].astype(float).mean() for c in BEAK_IBD_COVARIATES)
+        ax.plot(x_sorted, at_means + fit.params["fraction_snps_ibd"] * x_sorted, color=COLOR_MAP[species], linewidth=line_width)
+        label = rf"{species_label(species)}: $\beta$ = {fit.params['fraction_snps_ibd']:.2f}, {format_pvalue(fit.pvalues['fraction_snps_ibd'])}"
         ax.text(0.03, y_text, label, transform=ax.transAxes, va="bottom", ha="left", fontsize=stats_fontsize, color=COLOR_MAP[species])
 
     ax.set_xlabel(IBD_LABEL)
@@ -460,9 +477,9 @@ def set_genome_plot_theme():
 
 def add_freq_colorbar(fig, rect, cmap, vmax, label=ibd_label("IBD frequency"), fontsize=17, orientation="vertical"):
     """Colorbar of IBD segment frequency from 0 to vmax (vertical, or horizontal with the label below)."""
-    sm = cm.ScalarMappable(cmap=cmap, norm=Normalize(vmin=0, vmax=vmax))
-    sm.set_array([])
-    cb = fig.colorbar(sm, cax=fig.add_axes(rect), orientation=orientation)
+    cm_sm = cm.ScalarMappable(cmap=cmap, norm=Normalize(vmin=0, vmax=vmax))
+    cm_sm.set_array([])
+    cb = fig.colorbar(cm_sm, cax=fig.add_axes(rect), orientation=orientation)
     cb.ax.tick_params(labelsize=fontsize)
     tick_vals = np.linspace(0, vmax, 5)
     cb.set_ticks(tick_vals)
