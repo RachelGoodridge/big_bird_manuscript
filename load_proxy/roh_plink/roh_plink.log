@@ -1,0 +1,29 @@
+[2026-12-10 13:46:01] start het0_whet1
+[2026-12-10 13:46:01] start het0_whet3
+[2026-12-10 13:46:01] start het3_whet1
+[2026-12-10 13:46:01] start het3_whet3
+[2026-12-10 13:47:01]   done het3_whet1: 84971 ROH
+[2026-12-10 13:47:02]   done het3_whet3: 76239 ROH
+[2026-12-10 13:47:05]   done het0_whet1: 34407 ROH
+[2026-12-10 13:47:06]   done het0_whet3: 34598 ROH
+[2026-12-10 13:47:06] done
+roh_plink/het0_whet1 already exists; skipping
+roh_plink/het0_whet3 already exists; skipping
+roh_plink/het3_whet1 already exists; skipping
+roh_plink/het3_whet3 already exists; skipping
+[2026-12-10 13:47:49] start hetnone_whet1
+[2026-12-10 13:47:49] start hetnone_whet3
+[2026-12-10 13:48:48]   done hetnone_whet1: 111415 ROH
+[2026-12-10 13:48:50]   done hetnone_whet3: 235163 ROH
+[2026-12-10 13:48:50] done
+roh_plink/het0_whet1 already exists; skipping
+roh_plink/het0_whet3 already exists; skipping
+roh_plink/het3_whet1 already exists; skipping
+roh_plink/het3_whet3 already exists; skipping
+roh_plink/hetnone_whet1 already exists; skipping
+roh_plink/hetnone_whet3 already exists; skipping
+[2026-12-10 14:52:00] start thin10kb_whet1
+[2026-12-10 14:52:00] start thin10kb_whet2
+[2026-12-10 14:52:06]   done thin10kb_whet1: 344646 ROH
+[2026-12-10 14:52:06]   done thin10kb_whet2: 403109 ROH
+[2026-12-10 14:52:06] done

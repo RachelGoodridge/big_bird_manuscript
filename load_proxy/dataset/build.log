@@ -1,0 +1,142 @@
+[2026-12-01 15:21:55] selecting the birds
+4247 IBIS birds, 592 excluded (magnirostris), 3655 kept
+Species
+fortis        1967
+scandens      1008
+hybrid         521
+fuliginosa      61
+Big Birds       41
+A line          31
+B line          21
+Unknown          3
+unknown          1
+founder          1
+/SSD/reg259/big_bird_manuscript/load_proxy/dataset/birds.txt already lists the same 3655 birds, keeping it unchanged
+/SSD/reg259/big_bird_manuscript/load_proxy/dataset/baseline_fortis.txt already lists the same 88 birds, keeping it unchanged
+/SSD/reg259/big_bird_manuscript/load_proxy/dataset/baseline_scandens.txt already lists the same 33 birds, keeping it unchanged
+[2026-12-01 15:21:57] processing 30 autosomes, 16 at a time
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:22:59]   done chr22: 35938 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:23:26]   done chr23: 48956 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:23:32]   done chr25: 18602 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:23:34]   done chr21: 51392 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:23:38]   done chr24: 51575 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:24:12]   done chr19: 68709 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:24:19]   done chr17: 73586 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:24:25]   done chr18: 67814 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:24:37]   done chr27: 36831 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:24:42]   done chr28: 34916 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:24:47]   done chr15: 83364 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:24:49]   done chr26: 45133 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:25:03]   done chr20: 90255 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:25:24]   done chr14: 93640 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:25:52]   done chr13: 110310 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:25:54]   done chrLGE22: 17459 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:26:04]   done chr10: 99845 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:26:19]   done chr11: 115895 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:26:21]   done chr12: 119664 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:28:32]   done chr4A: 112694 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:30:28]   done chr9: 148978 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:31:13]   done chr8: 158784 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:32:09]   done chr6: 189756 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:32:50]   done chr7: 197264 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:37:10]   done chr5: 299073 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:38:00]   done chr1A: 403878 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:39:59]   done chr4: 398836 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:47:38]   done chr1: 616817 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:48:11]   done chr3: 573453 SNPs
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 15:56:58]   done chr2: 745743 SNPs
+[2026-12-01 15:56:58] concatenating
+Checking the headers and starting positions of 30 files
+Concatenating dataset/tmp_build/chr10.bcf	7.507831 seconds
+Concatenating dataset/tmp_build/chr11.bcf	8.448661 seconds
+Concatenating dataset/tmp_build/chr12.bcf	8.866539 seconds
+Concatenating dataset/tmp_build/chr13.bcf	8.261991 seconds
+Concatenating dataset/tmp_build/chr14.bcf	6.944453 seconds
+Concatenating dataset/tmp_build/chr15.bcf	6.221355 seconds
+Concatenating dataset/tmp_build/chr17.bcf	5.563004 seconds
+Concatenating dataset/tmp_build/chr18.bcf	5.009309 seconds
+Concatenating dataset/tmp_build/chr19.bcf	5.087480 seconds
+Concatenating dataset/tmp_build/chr1A.bcf	29.562865 seconds
+Concatenating dataset/tmp_build/chr1.bcf	45.977963 seconds
+Concatenating dataset/tmp_build/chr20.bcf	6.644242 seconds
+Concatenating dataset/tmp_build/chr21.bcf	3.812664 seconds
+Concatenating dataset/tmp_build/chr22.bcf	2.669141 seconds
+Concatenating dataset/tmp_build/chr23.bcf	3.625402 seconds
+Concatenating dataset/tmp_build/chr24.bcf	3.808504 seconds
+Concatenating dataset/tmp_build/chr25.bcf	1.368917 seconds
+Concatenating dataset/tmp_build/chr26.bcf	3.411121 seconds
+Concatenating dataset/tmp_build/chr27.bcf	2.701395 seconds
+Concatenating dataset/tmp_build/chr28.bcf	2.581607 seconds
+Concatenating dataset/tmp_build/chr2.bcf	54.380330 seconds
+Concatenating dataset/tmp_build/chr3.bcf	41.547126 seconds
+Concatenating dataset/tmp_build/chr4A.bcf	8.561415 seconds
+Concatenating dataset/tmp_build/chr4.bcf	30.060512 seconds
+Concatenating dataset/tmp_build/chr5.bcf	22.208078 seconds
+Concatenating dataset/tmp_build/chr6.bcf	14.363130 seconds
+Concatenating dataset/tmp_build/chr7.bcf	14.823530 seconds
+Concatenating dataset/tmp_build/chr8.bcf	11.937674 seconds
+Concatenating dataset/tmp_build/chr9.bcf	11.076568 seconds
+Concatenating dataset/tmp_build/chrLGE22.bcf	1.252271 seconds
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-01 16:03:31] 5109160 SNPs in dataset/autosomes.bcf
+[2026-12-01 16:03:31] per-bird counts (bcftools stats)
+[2026-12-01 16:08:01] allele frequencies for bcftools roh
+[2026-12-01 16:09:25] plink files
+PLINK v2.00a5LM 64-bit Intel (7 Jul 2023)      www.cog-genomics.org/plink/2.0/
+(C) 2005-2023 Shaun Purcell, Christopher Chang   GNU General Public License v3
+Logging to dataset/autosomes.log.
+Options in effect:
+  --allow-extra-chr
+  --autosome-num 95
+  --bcf dataset/autosomes.bcf
+  --make-bed
+  --out dataset/autosomes
+  --set-missing-var-ids @:#
+  --threads 16
+
+Start time: Tue Dec  1 16:09:25 2026
+2321423 MiB RAM detected, ~2247698 available; reserving 1160711 MiB for main
+workspace.
+Using up to 16 threads (change this with --threads).
+--bcf: 10k variants scanned.--bcf: 20k variants scanned.--bcf: 30k variants scanned.--bcf: 40k variants scanned.--bcf: 50k variants scanned.--bcf: 60k variants scanned.--bcf: 70k variants scanned.--bcf: 80k variants scanned.--bcf: 90k variants scanned.--bcf: 100k variants scanned.--bcf: 110k variants scanned.--bcf: 120k variants scanned.--bcf: 130k variants scanned.--bcf: 140k variants scanned.--bcf: 150k variants scanned.--bcf: 160k variants scanned.--bcf: 170k variants scanned.--bcf: 180k variants scanned.--bcf: 190k variants scanned.--bcf: 200k variants scanned.--bcf: 210k variants scanned.--bcf: 220k variants scanned.--bcf: 230k variants scanned.--bcf: 240k variants scanned.--bcf: 250k variants scanned.--bcf: 260k variants scanned.--bcf: 270k variants scanned.--bcf: 280k variants scanned.--bcf: 290k variants scanned.--bcf: 300k variants scanned.--bcf: 310k variants scanned.--bcf: 320k variants scanned.--bcf: 330k variants scanned.--bcf: 340k variants scanned.--bcf: 350k variants scanned.--bcf: 360k variants scanned.--bcf: 370k variants scanned.--bcf: 380k variants scanned.--bcf: 390k variants scanned.--bcf: 400k variants scanned.--bcf: 410k variants scanned.--bcf: 420k variants scanned.--bcf: 430k variants scanned.--bcf: 440k variants scanned.--bcf: 450k variants scanned.--bcf: 460k variants scanned.--bcf: 470k variants scanned.--bcf: 480k variants scanned.--bcf: 490k variants scanned.--bcf: 500k variants scanned.--bcf: 510k variants scanned.--bcf: 520k variants scanned.--bcf: 530k variants scanned.--bcf: 540k variants scanned.--bcf: 550k variants scanned.--bcf: 560k variants scanned.--bcf: 570k variants scanned.--bcf: 580k variants scanned.--bcf: 590k variants scanned.--bcf: 600k variants scanned.--bcf: 610k variants scanned.--bcf: 620k variants scanned.--bcf: 630k variants scanned.--bcf: 640k variants scanned.--bcf: 650k variants scanned.--bcf: 660k variants scanned.--bcf: 670k variants scanned.--bcf: 680k variants scanned.--bcf: 690k variants scanned.--bcf: 700k variants scanned.--bcf: 710k variants scanned.--bcf: 720k variants scanned.--bcf: 730k variants scanned.--bcf: 740k variants scanned.--bcf: 750k variants scanned.--bcf: 760k variants scanned.--bcf: 770k variants scanned.--bcf: 780k variants scanned.--bcf: 790k variants scanned.--bcf: 800k variants scanned.--bcf: 810k variants scanned.--bcf: 820k variants scanned.--bcf: 830k variants scanned.--bcf: 840k variants scanned.--bcf: 850k variants scanned.--bcf: 860k variants scanned.--bcf: 870k variants scanned.--bcf: 880k variants scanned.--bcf: 890k variants scanned.--bcf: 900k variants scanned.--bcf: 910k variants scanned.--bcf: 920k variants scanned.--bcf: 930k variants scanned.--bcf: 940k variants scanned.--bcf: 950k variants scanned.--bcf: 960k variants scanned.--bcf: 970k variants scanned.--bcf: 980k variants scanned.--bcf: 990k variants scanned.--bcf: 1000k variants scanned.--bcf: 1010k variants scanned.--bcf: 1020k variants scanned.--bcf: 1030k variants scanned.--bcf: 1040k variants scanned.--bcf: 1050k variants scanned.--bcf: 1060k variants scanned.--bcf: 1070k variants scanned.--bcf: 1080k variants scanned.--bcf: 1090k variants scanned.--bcf: 1100k variants scanned.--bcf: 1110k variants scanned.--bcf: 1120k variants scanned.--bcf: 1130k variants scanned.--bcf: 1140k variants scanned.--bcf: 1150k variants scanned.--bcf: 1160k variants scanned.--bcf: 1170k variants scanned.--bcf: 1180k variants scanned.--bcf: 1190k variants scanned.--bcf: 1200k variants scanned.--bcf: 1210k variants scanned.--bcf: 1220k variants scanned.--bcf: 1230k variants scanned.--bcf: 1240k variants scanned.--bcf: 1250k variants scanned.--bcf: 1260k variants scanned.--bcf: 1270k variants scanned.--bcf: 1280k variants scanned.--bcf: 1290k variants scanned.--bcf: 1300k variants scanned.--bcf: 1310k variants scanned.--bcf: 1320k variants scanned.--bcf: 1330k variants scanned.--bcf: 1340k variants scanned.--bcf: 1350k variants scanned.--bcf: 1360k variants scanned.--bcf: 1370k variants scanned.--bcf: 1380k variants scanned.--bcf: 1390k variants scanned.--bcf: 1400k variants scanned.--bcf: 1410k variants scanned.--bcf: 1420k variants scanned.--bcf: 1430k variants scanned.--bcf: 1440k variants scanned.--bcf: 1450k variants scanned.--bcf: 1460k variants scanned.--bcf: 1470k variants scanned.--bcf: 1480k variants scanned.--bcf: 1490k variants scanned.--bcf: 1500k variants scanned.--bcf: 1510k variants scanned.--bcf: 1520k variants scanned.--bcf: 1530k variants scanned.--bcf: 1540k variants scanned.--bcf: 1550k variants scanned.--bcf: 1560k variants scanned.--bcf: 1570k variants scanned.--bcf: 1580k variants scanned.--bcf: 1590k variants scanned.--bcf: 1600k variants scanned.--bcf: 1610k variants scanned.--bcf: 1620k variants scanned.--bcf: 1630k variants scanned.--bcf: 1640k variants scanned.--bcf: 1650k variants scanned.--bcf: 1660k variants scanned.--bcf: 1670k variants scanned.--bcf: 1680k variants scanned.--bcf: 1690k variants scanned.--bcf: 1700k variants scanned.--bcf: 1710k variants scanned.--bcf: 1720k variants scanned.--bcf: 1730k variants scanned.--bcf: 1740k variants scanned.--bcf: 1750k variants scanned.--bcf: 1760k variants scanned.--bcf: 1770k variants scanned.--bcf: 1780k variants scanned.--bcf: 1790k variants scanned.--bcf: 1800k variants scanned.--bcf: 1810k variants scanned.--bcf: 1820k variants scanned.--bcf: 1830k variants scanned.--bcf: 1840k variants scanned.--bcf: 1850k variants scanned.--bcf: 1860k variants scanned.--bcf: 1870k variants scanned.--bcf: 1880k variants scanned.--bcf: 1890k variants scanned.--bcf: 1900k variants scanned.--bcf: 1910k variants scanned.--bcf: 1920k variants scanned.--bcf: 1930k variants scanned.--bcf: 1940k variants scanned.--bcf: 1950k variants scanned.--bcf: 1960k variants scanned.--bcf: 1970k variants scanned.--bcf: 1980k variants scanned.--bcf: 1990k variants scanned.--bcf: 2000k variants scanned.--bcf: 2010k variants scanned.--bcf: 2020k variants scanned.--bcf: 2030k variants scanned.--bcf: 2040k variants scanned.--bcf: 2050k variants scanned.--bcf: 2060k variants scanned.--bcf: 2070k variants scanned.--bcf: 2080k variants scanned.--bcf: 2090k variants scanned.--bcf: 2100k variants scanned.--bcf: 2110k variants scanned.--bcf: 2120k variants scanned.--bcf: 2130k variants scanned.--bcf: 2140k variants scanned.--bcf: 2150k variants scanned.--bcf: 2160k variants scanned.--bcf: 2170k variants scanned.--bcf: 2180k variants scanned.--bcf: 2190k variants scanned.--bcf: 2200k variants scanned.--bcf: 2210k variants scanned.--bcf: 2220k variants scanned.--bcf: 2230k variants scanned.--bcf: 2240k variants scanned.--bcf: 2250k variants scanned.--bcf: 2260k variants scanned.--bcf: 2270k variants scanned.--bcf: 2280k variants scanned.--bcf: 2290k variants scanned.--bcf: 2300k variants scanned.--bcf: 2310k variants scanned.--bcf: 2320k variants scanned.--bcf: 2330k variants scanned.--bcf: 2340k variants scanned.--bcf: 2350k variants scanned.--bcf: 2360k variants scanned.--bcf: 2370k variants scanned.--bcf: 2380k variants scanned.--bcf: 2390k variants scanned.--bcf: 2400k variants scanned.--bcf: 2410k variants scanned.--bcf: 2420k variants scanned.--bcf: 2430k variants scanned.--bcf: 2440k variants scanned.--bcf: 2450k variants scanned.--bcf: 2460k variants scanned.--bcf: 2470k variants scanned.--bcf: 2480k variants scanned.--bcf: 2490k variants scanned.--bcf: 2500k variants scanned.--bcf: 2510k variants scanned.--bcf: 2520k variants scanned.--bcf: 2530k variants scanned.--bcf: 2540k variants scanned.--bcf: 2550k variants scanned.--bcf: 2560k variants scanned.--bcf: 2570k variants scanned.--bcf: 2580k variants scanned.--bcf: 2590k variants scanned.--bcf: 2600k variants scanned.--bcf: 2610k variants scanned.--bcf: 2620k variants scanned.--bcf: 2630k variants scanned.--bcf: 2640k variants scanned.--bcf: 2650k variants scanned.--bcf: 2660k variants scanned.--bcf: 2670k variants scanned.--bcf: 2680k variants scanned.--bcf: 2690k variants scanned.--bcf: 2700k variants scanned.--bcf: 2710k variants scanned.--bcf: 2720k variants scanned.--bcf: 2730k variants scanned.--bcf: 2740k variants scanned.--bcf: 2750k variants scanned.--bcf: 2760k variants scanned.--bcf: 2770k variants scanned.--bcf: 2780k variants scanned.--bcf: 2790k variants scanned.--bcf: 2800k variants scanned.--bcf: 2810k variants scanned.--bcf: 2820k variants scanned.--bcf: 2830k variants scanned.--bcf: 2840k variants scanned.--bcf: 2850k variants scanned.--bcf: 2860k variants scanned.--bcf: 2870k variants scanned.--bcf: 2880k variants scanned.--bcf: 2890k variants scanned.--bcf: 2900k variants scanned.--bcf: 2910k variants scanned.--bcf: 2920k variants scanned.--bcf: 2930k variants scanned.--bcf: 2940k variants scanned.--bcf: 2950k variants scanned.--bcf: 2960k variants scanned.--bcf: 2970k variants scanned.--bcf: 2980k variants scanned.--bcf: 2990k variants scanned.--bcf: 3000k variants scanned.--bcf: 3010k variants scanned.--bcf: 3020k variants scanned.--bcf: 3030k variants scanned.--bcf: 3040k variants scanned.--bcf: 3050k variants scanned.--bcf: 3060k variants scanned.--bcf: 3070k variants scanned.--bcf: 3080k variants scanned.--bcf: 3090k variants scanned.--bcf: 3100k variants scanned.--bcf: 3110k variants scanned.--bcf: 3120k variants scanned.--bcf: 3130k variants scanned.--bcf: 3140k variants scanned.--bcf: 3150k variants scanned.--bcf: 3160k variants scanned.--bcf: 3170k variants scanned.--bcf: 3180k variants scanned.--bcf: 3190k variants scanned.--bcf: 3200k variants scanned.--bcf: 3210k variants scanned.--bcf: 3220k variants scanned.--bcf: 3230k variants scanned.--bcf: 3240k variants scanned.--bcf: 3250k variants scanned.--bcf: 3260k variants scanned.--bcf: 3270k variants scanned.--bcf: 3280k variants scanned.--bcf: 3290k variants scanned.--bcf: 3300k variants scanned.--bcf: 3310k variants scanned.--bcf: 3320k variants scanned.--bcf: 3330k variants scanned.--bcf: 3340k variants scanned.--bcf: 3350k variants scanned.--bcf: 3360k variants scanned.--bcf: 3370k variants scanned.--bcf: 3380k variants scanned.--bcf: 3390k variants scanned.--bcf: 3400k variants scanned.--bcf: 3410k variants scanned.--bcf: 3420k variants scanned.--bcf: 3430k variants scanned.--bcf: 3440k variants scanned.--bcf: 3450k variants scanned.--bcf: 3460k variants scanned.--bcf: 3470k variants scanned.--bcf: 3480k variants scanned.--bcf: 3490k variants scanned.--bcf: 3500k variants scanned.--bcf: 3510k variants scanned.--bcf: 3520k variants scanned.--bcf: 3530k variants scanned.--bcf: 3540k variants scanned.--bcf: 3550k variants scanned.--bcf: 3560k variants scanned.--bcf: 3570k variants scanned.--bcf: 3580k variants scanned.--bcf: 3590k variants scanned.--bcf: 3600k variants scanned.--bcf: 3610k variants scanned.--bcf: 3620k variants scanned.--bcf: 3630k variants scanned.--bcf: 3640k variants scanned.--bcf: 3650k variants scanned.--bcf: 3660k variants scanned.--bcf: 3670k variants scanned.--bcf: 3680k variants scanned.--bcf: 3690k variants scanned.--bcf: 3700k variants scanned.--bcf: 3710k variants scanned.--bcf: 3720k variants scanned.--bcf: 3730k variants scanned.--bcf: 3740k variants scanned.--bcf: 3750k variants scanned.--bcf: 3760k variants scanned.--bcf: 3770k variants scanned.--bcf: 3780k variants scanned.--bcf: 3790k variants scanned.--bcf: 3800k variants scanned.--bcf: 3810k variants scanned.--bcf: 3820k variants scanned.--bcf: 3830k variants scanned.--bcf: 3840k variants scanned.--bcf: 3850k variants scanned.--bcf: 3860k variants scanned.--bcf: 3870k variants scanned.--bcf: 3880k variants scanned.--bcf: 3890k variants scanned.--bcf: 3900k variants scanned.--bcf: 3910k variants scanned.--bcf: 3920k variants scanned.--bcf: 3930k variants scanned.--bcf: 3940k variants scanned.--bcf: 3950k variants scanned.--bcf: 3960k variants scanned.--bcf: 3970k variants scanned.--bcf: 3980k variants scanned.--bcf: 3990k variants scanned.--bcf: 4000k variants scanned.--bcf: 4010k variants scanned.--bcf: 4020k variants scanned.--bcf: 4030k variants scanned.--bcf: 4040k variants scanned.--bcf: 4050k variants scanned.--bcf: 4060k variants scanned.--bcf: 4070k variants scanned.--bcf: 4080k variants scanned.--bcf: 4090k variants scanned.--bcf: 4100k variants scanned.--bcf: 4110k variants scanned.--bcf: 4120k variants scanned.--bcf: 4130k variants scanned.--bcf: 4140k variants scanned.--bcf: 4150k variants scanned.--bcf: 4160k variants scanned.--bcf: 4170k variants scanned.--bcf: 4180k variants scanned.--bcf: 4190k variants scanned.--bcf: 4200k variants scanned.--bcf: 4210k variants scanned.--bcf: 4220k variants scanned.--bcf: 4230k variants scanned.--bcf: 4240k variants scanned.--bcf: 4250k variants scanned.--bcf: 4260k variants scanned.--bcf: 4270k variants scanned.--bcf: 4280k variants scanned.--bcf: 4290k variants scanned.--bcf: 4300k variants scanned.--bcf: 4310k variants scanned.--bcf: 4320k variants scanned.--bcf: 4330k variants scanned.--bcf: 4340k variants scanned.--bcf: 4350k variants scanned.--bcf: 4360k variants scanned.--bcf: 4370k variants scanned.--bcf: 4380k variants scanned.--bcf: 4390k variants scanned.--bcf: 4400k variants scanned.--bcf: 4410k variants scanned.--bcf: 4420k variants scanned.--bcf: 4430k variants scanned.--bcf: 4440k variants scanned.--bcf: 4450k variants scanned.--bcf: 4460k variants scanned.--bcf: 4470k variants scanned.--bcf: 4480k variants scanned.--bcf: 4490k variants scanned.--bcf: 4500k variants scanned.--bcf: 4510k variants scanned.--bcf: 4520k variants scanned.--bcf: 4530k variants scanned.--bcf: 4540k variants scanned.--bcf: 4550k variants scanned.--bcf: 4560k variants scanned.--bcf: 4570k variants scanned.--bcf: 4580k variants scanned.--bcf: 4590k variants scanned.--bcf: 4600k variants scanned.--bcf: 4610k variants scanned.--bcf: 4620k variants scanned.--bcf: 4630k variants scanned.--bcf: 4640k variants scanned.--bcf: 4650k variants scanned.--bcf: 4660k variants scanned.--bcf: 4670k variants scanned.--bcf: 4680k variants scanned.--bcf: 4690k variants scanned.--bcf: 4700k variants scanned.--bcf: 4710k variants scanned.--bcf: 4720k variants scanned.--bcf: 4730k variants scanned.--bcf: 4740k variants scanned.--bcf: 4750k variants scanned.--bcf: 4760k variants scanned.--bcf: 4770k variants scanned.--bcf: 4780k variants scanned.--bcf: 4790k variants scanned.--bcf: 4800k variants scanned.--bcf: 4810k variants scanned.--bcf: 4820k variants scanned.--bcf: 4830k variants scanned.--bcf: 4840k variants scanned.--bcf: 4850k variants scanned.--bcf: 4860k variants scanned.--bcf: 4870k variants scanned.--bcf: 4880k variants scanned.--bcf: 4890k variants scanned.--bcf: 4900k variants scanned.--bcf: 4910k variants scanned.--bcf: 4920k variants scanned.--bcf: 4930k variants scanned.--bcf: 4940k variants scanned.--bcf: 4950k variants scanned.--bcf: 4960k variants scanned.--bcf: 4970k variants scanned.--bcf: 4980k variants scanned.--bcf: 4990k variants scanned.--bcf: 5000k variants scanned.--bcf: 5010k variants scanned.--bcf: 5020k variants scanned.--bcf: 5030k variants scanned.--bcf: 5040k variants scanned.--bcf: 5050k variants scanned.--bcf: 5060k variants scanned.--bcf: 5070k variants scanned.--bcf: 5080k variants scanned.--bcf: 5090k variants scanned.--bcf: 5100k variants scanned.--bcf: 5109160 variants scanned.
+--bcf: 65k variants converted.    --bcf: 131k variants converted.--bcf: 196k variants converted.--bcf: 262k variants converted.--bcf: 327k variants converted.--bcf: 393k variants converted.--bcf: 458k variants converted.--bcf: 524k variants converted.--bcf: 589k variants converted.--bcf: 655k variants converted.--bcf: 720k variants converted.--bcf: 786k variants converted.--bcf: 851k variants converted.--bcf: 917k variants converted.--bcf: 983k variants converted.--bcf: 1048k variants converted.--bcf: 1114k variants converted.--bcf: 1179k variants converted.--bcf: 1245k variants converted.--bcf: 1310k variants converted.--bcf: 1376k variants converted.--bcf: 1441k variants converted.--bcf: 1507k variants converted.--bcf: 1572k variants converted.--bcf: 1638k variants converted.--bcf: 1703k variants converted.--bcf: 1769k variants converted.--bcf: 1834k variants converted.--bcf: 1900k variants converted.--bcf: 1966k variants converted.--bcf: 2031k variants converted.--bcf: 2097k variants converted.--bcf: 2162k variants converted.--bcf: 2228k variants converted.--bcf: 2293k variants converted.--bcf: 2359k variants converted.--bcf: 2424k variants converted.--bcf: 2490k variants converted.--bcf: 2555k variants converted.--bcf: 2621k variants converted.--bcf: 2686k variants converted.--bcf: 2752k variants converted.--bcf: 2818k variants converted.--bcf: 2883k variants converted.--bcf: 2949k variants converted.--bcf: 3014k variants converted.--bcf: 3080k variants converted.--bcf: 3145k variants converted.--bcf: 3211k variants converted.--bcf: 3276k variants converted.--bcf: 3342k variants converted.--bcf: 3407k variants converted.--bcf: 3473k variants converted.--bcf: 3538k variants converted.--bcf: 3604k variants converted.--bcf: 3669k variants converted.--bcf: 3735k variants converted.--bcf: 3801k variants converted.--bcf: 3866k variants converted.--bcf: 3932k variants converted.--bcf: 3997k variants converted.--bcf: 4063k variants converted.--bcf: 4128k variants converted.--bcf: 4194k variants converted.--bcf: 4259k variants converted.--bcf: 4325k variants converted.--bcf: 4390k variants converted.--bcf: 4456k variants converted.--bcf: 4521k variants converted.--bcf: 4587k variants converted.--bcf: 4652k variants converted.--bcf: 4718k variants converted.--bcf: 4784k variants converted.--bcf: 4849k variants converted.--bcf: 4915k variants converted.--bcf: 4980k variants converted.--bcf: 5046k variants converted.--bcf: dataset/autosomes-temporary.pgen + dataset/autosomes-temporary.pvar.zst
++ dataset/autosomes-temporary.psam written.
+3655 samples (0 females, 0 males, 3655 ambiguous; 3655 founders) loaded from
+dataset/autosomes-temporary.psam.
+5109160 variants loaded from dataset/autosomes-temporary.pvar.zst.
+Note: No phenotype data present.
+Writing dataset/autosomes.fam ... done.
+Writing dataset/autosomes.bim ... done.
+Writing dataset/autosomes.bed ... 0%1%2%3%5%6%7%8%10%11%12%14%15%16%17%19%20%21%23%24%25%26%28%29%30%32%33%34%35%37%38%39%41%42%43%44%46%47%48%50%51%52%53%55%56%57%59%60%61%62%64%65%66%67%69%70%71%73%74%75%76%78%79%80%82%83%84%85%87%88%89%91%92%93%94%96%97%98%done.
+End time: Tue Dec  1 16:10:33 2026
+[2026-12-01 16:10:33] done

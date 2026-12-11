@@ -1,0 +1,126 @@
+[2026-12-10 10:37:25] bird lists
+19 analysis birds with both high coverage and imputed chrZ, 9 of them male
+wrote 225 birds to /SSD/reg259/big_bird_manuscript/load_proxy/sensitivity/birds_2022.txt
+wrote 9 birds to /SSD/reg259/big_bird_manuscript/load_proxy/sensitivity/chrZ_males.txt
+[2026-12-10 10:37:26] running 20 autosomal tests, 16 at a time
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 225
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 225
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 225
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of lines overlapping with --AF-file/processed: 160334/160334
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of lines overlapping with --AF-file/processed: 165665/165665
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of lines overlapping with --AF-file/processed: 197264/197264
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 189756/189756
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 189756/189756
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of target samples: 3655
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of target samples: 225
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of lines overlapping with --AF-file/processed: 258302/258302
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 263730/263730
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 299073/299073
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 299073/299073
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 323997/323997
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 158745/158745
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 337658/337658
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 197264/197264
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 152396/152396
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 403878/403878
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 403878/403878
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 189756/25682
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 197264/24081
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 299073/51010
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+Number of lines overlapping with --AF-file/processed: 403878/61944
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+[2026-12-10 10:47:28]   gt20: 810438 ROH
+[2026-12-10 10:47:28]   gt10: 510592 ROH
+[2026-12-10 10:47:28]   info90: 811548 ROH
+[2026-12-10 10:47:28]   info90_maf05: 811188 ROH
+[2026-12-10 10:47:28]   gp90_2022: 53458 ROH
+  gp90_2022 masked: Filled 11985522 alleles
+  gp90_2022 masked: Filled 8331650 alleles
+  gp90_2022 masked: Filled 5682528 alleles
+  gp90_2022 masked: Filled 5832372 alleles
+[2026-12-10 10:47:28] chrZ: high coverage vs imputed for 9 males
+Warning: cannot determine contig names given the .csi index alone
+[2026-12-10 11:01:24]   265096 chrZ sites called in both versions of every male
+Number of target samples: 18
+Number of --estimate-AF samples: 0
+Number of sites in the buffer/overlap: unlimited
+Number of lines overlapping with --AF-file/processed: 265096/265096
+Number of lines filtered/no AF/no alt/multiallelic/dup: 0/0/0/0/0
+[2026-12-10 11:01:31]   chrZ: 1894 ROH
+[2026-12-10 11:01:31] done
+[2026-12-10 13:33:00] gt15 start
+[2026-12-10 13:35:21]   gt15: 710746 ROH
